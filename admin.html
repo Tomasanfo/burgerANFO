@@ -111,6 +111,12 @@ ol b{color:var(--tx)}
       </div>
       <div style="margin-top:12px"><button id="envSave">Guardar envío</button></div>
     </div>
+    <div class="card">
+      <b>➕ Precio de los extras</b>
+      <p class="s" style="margin:4px 0 0">Es lo que se suma a cada hamburguesa cuando el cliente agrega extras. Dejá en 0 (o vacío) un extra para que no se ofrezca.</p>
+      <div class="nums" id="exInputs"></div>
+      <div style="margin-top:12px"><button id="exSave">Guardar extras</button></div>
+    </div>
     <p class="s">Con las flechas <b>▲▼</b> cambiás el orden en que se muestran dentro de cada categoría (las promos siempre van primero).</p>
     <p class="s"><b>Visible</b> apagado = el producto <b>no se muestra</b> en la página. <b>Hay stock</b> apagado = se muestra gris como <b>agotado</b> y no se puede pedir (las promos solo tienen "Visible"). Para una <b>oferta</b>, poné el precio nuevo en "Precio hoy" y el viejo en "Antes". Después tocá <b>Publicar</b>.</p>
     <label class="sl" style="margin:0 0 4px"><span class="sw"><input type="checkbox" id="showHid"><span></span></span>Mostrar productos ocultos (<span id="hidN">0</span>)</label>
@@ -228,6 +234,7 @@ function paintCfg() {
   $("#zzz").checked = !!cfg.cerrado; $("#zzz").disabled = !ok;
   $("#envSave").disabled = !ok; $("#envMin").disabled = !ok; $("#envMax").disabled = !ok;
   $("#cfgRetry").classList.toggle("hide", ok);
+  $("#exSave").disabled = !ok; document.querySelectorAll("#exInputs input").forEach(i => (i.disabled = !ok));
   $("#zzzTxt").textContent = !ok ? "⚠️ No pude leer el estado" : cfg.cerrado ? "😴 Zzz · CERRADO" : "🟢 ABIERTO";
   $("#zzzSub").textContent = !ok ? "No sé si el local figura abierto o cerrado. Tocá Reintentar antes de cambiar nada."
     : cfg.cerrado ? "La página se ve, pero nadie puede hacer pedidos. Apagá el interruptor para abrir." : "Tomando pedidos. Prendé el interruptor (zzz) cuando cierres.";
@@ -242,7 +249,7 @@ async function loadCfg() {
     else if (r.status === 404) { cfg = { cerrado: false }; cfgSha = ""; cfgOk = true; } // todavía no existe: se crea al primer cambio
     else say((await ghErr(r)) + " No pude leer el estado del local.", false);
   } catch (e) { say("No pude leer el estado del local (¿sin conexión?). Tocá Reintentar.", false); }
-  paintCfg(); paintEnv();
+  paintCfg(); paintEnv(); paintExtras();
 }
 async function putCfg(next, message) {
   const r = await api("config.json", {
@@ -281,6 +288,37 @@ $("#envSave").onclick = async () => {
     await putCfg(next, "Envío: rango de precio");
     paintEnv();
     say("Envío guardado 🛵 En 1–2 minutos lo ven los clientes.");
+  } catch (err) { say(err.message, false); }
+  btn.disabled = !cfgOk;
+};
+
+/* ── EXTRAS: precio de cada extra (se guarda en config.json → "extras") ──
+   ⚠ Tienen que coincidir con EXTRAS_DEF del index.html (mismos id y precios de respaldo). */
+const EXTRAS_ADMIN = [
+  { id: "carne",   nombre: "Carne",   precio: 3000 },
+  { id: "bacon",   nombre: "Bacon",   precio: 1500 },
+  { id: "cheddar", nombre: "Cheddar", precio: 1000 }
+];
+$("#exInputs").innerHTML = EXTRAS_ADMIN.map(e => `<label>${e.nombre} ($)<input type="number" inputmode="numeric" min="0" data-ex="${e.id}" placeholder="ej. ${e.precio}"></label>`).join("");
+function paintExtras() {
+  EXTRAS_ADMIN.forEach(e => {
+    const v = cfg.extras && cfg.extras[e.id];
+    document.querySelector(`#exInputs [data-ex="${e.id}"]`).value = (v === undefined || v === null) ? e.precio : v;
+  });
+}
+$("#exSave").onclick = async () => {
+  const ex = {};
+  for (const e of EXTRAS_ADMIN) {
+    const raw = document.querySelector(`#exInputs [data-ex="${e.id}"]`).value.trim();
+    const n = raw === "" ? 0 : Math.round(Number(raw));
+    if (isNaN(n) || n < 0) return say("Poné números válidos en los extras.", false);
+    ex[e.id] = n;
+  }
+  const btn = $("#exSave"); btn.disabled = true;
+  try {
+    await putCfg({ ...cfg, extras: ex }, "Extras: precios");
+    paintExtras();
+    say("Extras guardados ➕ En 1–2 minutos lo ven los clientes.");
   } catch (err) { say(err.message, false); }
   btn.disabled = !cfgOk;
 };

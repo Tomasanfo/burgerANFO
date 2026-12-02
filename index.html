@@ -275,7 +275,7 @@ button {
 .rost-logo-stage::before {
   content: "";
   position: absolute;
-  left: 85.8%;
+  left: 39.4%;
   top: 50%;
   width: 70%;
   aspect-ratio: 1;
@@ -1371,6 +1371,120 @@ button:focus-visible, a:focus-visible {
   }
   .burger { opacity: 1; transform: none; }
 }
+
+/* ───────── ANIMACIÓN DE INICIO: se prende la hamburguesa de neón ─────────
+   ✎ Duración total ≈ 3,8 s. Para cambiarla: los tiempos están en los @keyframes spOn / spLetters / spOut y en el script (SPLASH_MS).
+   Se muestra una vez por sesión. Para verla de nuevo: abrí la página con ?splash al final de la dirección. */
+html.sp-lock, html.sp-lock body { overflow: hidden; }
+#splash {
+  position: fixed; inset: 0; z-index: 100000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #050505;
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+  cursor: pointer; touch-action: none; overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+}
+#splash.out { opacity: 0; visibility: hidden; transition: opacity .55s ease, visibility 0s .55s; pointer-events: none; }
+.sp-glow {
+  position: absolute; left: 50%; top: 50%; width: min(120vw, 900px); aspect-ratio: 1;
+  transform: translate3d(-50%, -52%, 0);
+  background: radial-gradient(closest-side, rgba(255,109,0,.32), rgba(255,167,38,.10) 45%, transparent 72%);
+  opacity: 0; pointer-events: none;
+}
+.sp-stage { position: relative; width: min(88vw, 540px); aspect-ratio: 890 / 280; }
+.sp-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; user-select: none; }
+/* hamburguesa apagada: el tubo de vidrio sin luz */
+.sp-off { opacity: .16; filter: grayscale(1) brightness(.9); }
+/* letras R, S y T: se recortan a los lados de la hamburguesa para que el logo arranque con la hamburguesa sola */
+.sp-letters { opacity: 0; }
+.sp-l { clip-path: inset(0 75.06% 0 0); }
+.sp-r { clip-path: inset(0 0 0 54.72%); }
+.sp-neon, .sp-glow, .sp-letters { will-change: opacity; }
+.sp-neon, .sp-letters { transform: translateZ(0); }
+.sp-neon { opacity: 0; }
+.sp-outer {
+  filter: brightness(1.15) saturate(1.7)
+          drop-shadow(0 0 2px rgba(255,217,160,.6)) drop-shadow(0 0 7px rgba(255,167,38,.65))
+          drop-shadow(0 0 16px rgba(255,122,0,.6)) drop-shadow(0 0 32px rgba(255,85,0,.45));
+}
+.sp-line { width: 0; height: 2px; margin-top: clamp(10px, 3vh, 26px); border-radius: 2px; opacity: 0;
+  background: linear-gradient(90deg, transparent, #ffa726, transparent); box-shadow: 0 0 12px rgba(255,167,38,.7); }
+.sp-hint { position: absolute; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; text-align: center;
+  font: 12px/1 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #fff; opacity: 0; }
+
+/* La línea de tiempo arranca recién cuando las imágenes ya cargaron (el script agrega la clase "go") */
+#splash.go .sp-neon   { animation: spOn 2.1s .35s linear both; }
+#splash.go .sp-glow   { animation: spGlow 2.1s .35s linear both; }
+#splash.go .sp-letters{ animation: spLetters .9s 1.95s cubic-bezier(.2,.7,.2,1) both; }
+#splash.go .sp-line   { animation: spLine .8s 2.5s ease-out both; }
+#splash.go .sp-hint   { animation: spHint .5s 1.2s ease-out both; }
+@media (max-width: 600px) {      /* celulares: menos capas de resplandor = animación fluida también en equipos modestos */
+  .sp-outer { filter: brightness(1.15) saturate(1.7) drop-shadow(0 0 5px rgba(255,167,38,.7)) drop-shadow(0 0 14px rgba(255,100,0,.55)); }
+  .sp-glow { width: 130vw; }
+}
+@keyframes spOn {      /* parpadeo de tubo de neón hasta quedar prendido fijo */
+  0%, 8% { opacity: 0 }  9% { opacity: .95 } 11% { opacity: .12 } 14% { opacity: .9 } 16%, 30% { opacity: 0 }
+  32% { opacity: .8 } 35% { opacity: .18 } 46% { opacity: .95 } 49% { opacity: .35 } 58%, 100% { opacity: 1 } }
+@keyframes spGlow { 0%, 30% { opacity: 0 } 32% { opacity: .4 } 35% { opacity: .1 } 46% { opacity: .6 } 49% { opacity: .25 } 58% { opacity: .8 } 100% { opacity: 1 } }
+@keyframes spLetters { from { opacity: 0; filter: brightness(2.4); } to { opacity: 1; filter: brightness(1); } }
+@keyframes spLine { from { width: 0; opacity: 0 } to { width: min(60vw, 360px); opacity: 1 } }
+@keyframes spHint { from { opacity: 0 } to { opacity: .35 } }
+
+/* ───────── EXTRAS (carne / bacon / cheddar…) ─────────
+   Cartelito arriba a la derecha + mini panel abajo (no tapa toda la pantalla).
+   Los PRECIOS se cambian desde admin.html (config.json → "extras"). */
+.ex-note { position: fixed; top: calc(58px + env(safe-area-inset-top, 0px)); right: 12px; z-index: 60; width: min(292px, calc(100vw - 24px));
+  background: rgba(18,18,18,.97); border: 1.5px solid var(--or); border-radius: 18px; padding: 12px 14px 15px; overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,.7), 0 0 18px rgba(255,167,38,.25);
+  transform: translateX(120%); opacity: 0; pointer-events: none;
+  transition: transform .35s cubic-bezier(.34,1.3,.64,1), opacity .25s; }
+.ex-note.show { transform: none; opacity: 1; pointer-events: auto; }
+.ex-note-t { font-weight: 900; font-size: 16px; letter-spacing: -.2px; }
+.ex-note-s { margin-top: 2px; font-size: 12.5px; color: var(--mut); line-height: 1.35; }
+.ex-note-b { display: flex; gap: 8px; margin-top: 10px; }
+.ex-note-b button { border: 0; border-radius: 12px; padding: 9px 12px; font-weight: 800; font-size: 13.5px; transition: transform .15s cubic-bezier(.34,1.56,.64,1); }
+.ex-note-b button:active { transform: scale(.92); }
+.ex-yes { flex: 1; background: var(--or); color: #000; box-shadow: 0 4px 14px rgba(255,167,38,.3); }
+.ex-no { background: #262626; color: #ddd; }
+.ex-note-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--or); transform-origin: left; box-shadow: 0 0 8px var(--or-glow); }
+.ex-note.show .ex-note-bar { animation: exBar 6s linear forwards; }
+@keyframes exBar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+.ex-sheet { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); max-width: 548px; margin: 0 auto; z-index: 65;
+  background: #141414; border: 1.5px solid rgba(255,167,38,.6); border-radius: 22px; padding: 14px 16px 16px;
+  box-shadow: 0 -6px 34px rgba(0,0,0,.8), 0 0 22px rgba(255,167,38,.18);
+  transform: translateY(125%); transition: transform .34s cubic-bezier(.22,1,.36,1); }
+.ex-sheet.on { transform: none; }
+.ex-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.ex-title { font-weight: 900; font-size: 19px; letter-spacing: -.3px; }
+.ex-sub { color: var(--mut); font-size: 12.5px; margin-top: 1px; }
+.ex-x { flex: none; background: #262626; border: 0; color: #fff; width: 34px; height: 34px; border-radius: 50%; font-size: 20px; line-height: 1; }
+.ex-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.ex-n { font-weight: 800; font-size: 16px; }
+.ex-n small { display: block; color: var(--or); font-weight: 700; font-size: 13px; }
+.ex-step { display: flex; align-items: center; background: var(--or-soft); border: 1.5px solid var(--or); border-radius: 12px; overflow: hidden; }
+.ex-step button { background: none; border: 0; width: 42px; height: 40px; font-size: 22px; font-weight: 900; color: var(--or); transition: transform .14s, background-color .15s; }
+.ex-step button:active { transform: scale(.82); background: rgba(255,167,38,.25); }
+.ex-step b { min-width: 26px; text-align: center; font-size: 17px; font-weight: 900; }
+.ex-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.ex-tot { font-weight: 700; color: #d5d5d5; }
+.ex-tot b { color: var(--or); font-size: 20px; font-weight: 900; margin-left: 4px; }
+.ex-done { background: var(--or); color: #000; border: 0; border-radius: 14px; padding: 12px 26px; font-weight: 900; font-size: 15px; text-transform: uppercase; letter-spacing: .3px; box-shadow: 0 4px 16px rgba(255,167,38,.3); }
+.ex-done:active { transform: scale(.94); }
+
+/* extras dentro del panel "Tu pedido" */
+.it.noline { border-bottom: 0; padding-bottom: 6px; }
+.ex-units { display: grid; gap: 6px; padding: 0 0 12px; border-bottom: 1px solid var(--line); }
+.ex-unit { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--mut); line-height: 1.3; }
+.ex-unit.has { color: #ffe2b0; }
+.ex-unit span { flex: 1; }
+.ex-edit { flex: none; background: var(--or-soft); border: 1px solid rgba(255,167,38,.5); color: var(--or); border-radius: 10px; padding: 6px 11px; font-weight: 800; font-size: 12.5px; }
+.ex-edit:active { transform: scale(.92); }
+@media (prefers-reduced-motion: reduce) {
+  #splash.go .sp-neon, #splash.go .sp-glow, #splash.go .sp-letters, #splash.go .sp-line { animation: none; opacity: 1; }
+  #splash.go .sp-line { width: min(60vw, 360px); }
+  #splash.go .sp-hint { animation: none; opacity: 0; }
+}
 </style>
 <script>
 /* ═══════════════════════════════════════════════════════════
@@ -1413,6 +1527,52 @@ window.resolveRealPhoto = function(img) {
 </script>
 </head>
 <body>
+
+<!-- ═════ ANIMACIÓN DE INICIO (se muestra una vez por sesión; con ?splash se fuerza) ═════ -->
+<noscript><style>#splash{display:none}</style></noscript>
+<div id="splash" role="presentation" aria-hidden="true">
+  <div class="sp-glow"></div>
+  <div class="sp-stage">
+    <img class="sp-img sp-off" src="logo-rost-burger.png" onerror="this.onerror=null;this.src='fotos/logo-rost-burger.png'" alt="" width="890" height="280">
+    <img class="sp-img sp-letters sp-l" src="logo-rost-removebg-preview.png" onerror="this.onerror=null;this.src='fotos/logo-rost-removebg-preview.png'" alt="" width="890" height="280">
+    <img class="sp-img sp-letters sp-r" src="logo-rost-removebg-preview.png" onerror="this.onerror=null;this.src='fotos/logo-rost-removebg-preview.png'" alt="" width="890" height="280">
+    <img class="sp-img sp-neon sp-outer" src="logo-rost-neon-grueso.png" onerror="this.onerror=null;this.src='fotos/logo-rost-neon-grueso.png'" alt="" width="890" height="280">
+    <img class="sp-img sp-neon sp-core" src="logo-rost-neon-nucleo.png" onerror="this.onerror=null;this.src='fotos/logo-rost-neon-nucleo.png'" alt="" width="890" height="280">
+  </div>
+  <div class="sp-line"></div>
+  <div class="sp-hint">Tocá para entrar</div>
+</div>
+<script>
+(function () {
+  var SPLASH_MS = 3900;                          // ✎ cuánto dura en pantalla antes de salir solo
+  var el = document.getElementById("splash"); if (!el) return;
+  var root = document.documentElement, done = false, seen = false;
+  try { seen = sessionStorage.getItem("rostSplash") === "1"; } catch (e) {}
+  if (/[?&]splash\b/.test(location.search)) seen = false;
+  if (seen) { el.remove(); return; }
+  root.classList.add("sp-lock");
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function cerrar() {
+    if (done) return; done = true;
+    try { sessionStorage.setItem("rostSplash", "1"); } catch (e) {}
+    el.classList.add("out"); root.classList.remove("sp-lock");
+    setTimeout(function () { el.remove(); }, 800);
+  }
+  el.addEventListener("click", cerrar);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" || e.key === "Enter" || e.key === " ") cerrar(); });
+  // esperar a que carguen las 5 imágenes (máx. 2,5 s) para que el neón no arranque con piezas faltando
+  var imgs = Array.prototype.slice.call(el.querySelectorAll("img")), pend = imgs.length, started = false;
+  function arrancar() {
+    if (started || done) return; started = true; el.classList.add("go");
+    setTimeout(cerrar, reduce ? 1600 : SPLASH_MS);
+  }
+  imgs.forEach(function (im) {
+    function ok() { if (--pend <= 0) arrancar(); }
+    if (im.complete && im.naturalWidth) ok(); else { im.addEventListener("load", ok, { once: true }); im.addEventListener("error", ok, { once: true }); }
+  });
+  setTimeout(arrancar, 2500);
+})();
+</script>
 
 <!-- Toast para avisos rápidos -->
 <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
@@ -1470,7 +1630,7 @@ window.resolveRealPhoto = function(img) {
     </div>
   </button>
 
-  <p>PÁGINA DE REFERENCIA PARA ROST Hamburguesas</p>
+  <p>Pedí online y lo confirmamos por WhatsApp</p>
   <div class="chips">
     <span class="chip" data-chip="fries"><b>🍟</b> Todas con papas fritas</span>
     <span class="chip" data-chip="wa"><b>💬</b> Pedido por WhatsApp</span>
@@ -1495,6 +1655,22 @@ window.resolveRealPhoto = function(img) {
   <div>ROST Hamburguesas · Todas las hamburguesas incluyen porción de papas fritas</div>
   <div class="credit">Página diseñada por @tomasanfo</div>
 </footer>
+
+<!-- ═════ EXTRAS: cartelito arriba a la derecha + mini panel abajo ═════ -->
+<div class="ex-note" id="exNote" role="status" aria-live="polite">
+  <div class="ex-note-t">🍔 ¿Deseás agregar extras?</div>
+  <div class="ex-note-s" id="exNoteS"></div>
+  <div class="ex-note-b"><button type="button" class="ex-yes" id="exYes">Sí, agregar</button><button type="button" class="ex-no" id="exNo">No, gracias</button></div>
+  <div class="ex-note-bar"></div>
+</div>
+<div class="ex-sheet" id="exSheet" role="dialog" aria-labelledby="exTitle">
+  <div class="ex-head">
+    <div><div class="ex-title" id="exTitle">Extras</div><div class="ex-sub" id="exSub"></div></div>
+    <button type="button" class="ex-x" id="exX" aria-label="Cerrar">×</button>
+  </div>
+  <div id="exRows"></div>
+  <div class="ex-foot"><div class="ex-tot">Extras:<b id="exTot">$0</b></div><button type="button" class="ex-done" id="exDone">Listo</button></div>
+</div>
 
 <!-- Barra flotante inferior para ver el pedido -->
 <button class="cartbar" id="bar" aria-label="Ver pedido">
@@ -2083,7 +2259,7 @@ const burgerHTML = p => {
   const pct = hasPromo ? Math.round((1 - p.precio / p.antes) * 100) : 0;
   const isSoldOut = p.disponible === false;
 
-  return `<article class="burger in ${isSoldOut ? "sold-out" : ""}" data-card="${p.id}">
+  return `<article class="burger in ${isSoldOut ? "sold-out" : ""}${Number(p.giro) > 1 ? " has360" : ""}" data-card="${p.id}">
     <div class="ph">
       <img
         src="${p.foto}"
@@ -2093,7 +2269,7 @@ const burgerHTML = p => {
         loading="lazy"
       >
       ${p.etiqueta ? `<span class="tag">${p.etiqueta}</span>` : ""}
-      
+      ${Number(p.giro) > 1 ? `<span class="b360">↻ 360°</span>` : ""}
       ${p.duo ? `<div class="promo-neon" aria-label="Incluye 2 porciones de papas fritas y 2 bebidas a elección"><span class="pn-big">X2</span><span class="pn-line">x2 porción de papas fritas</span><span class="pn-line">x2 bebidas a elección</span></div>` : (p.foto ? `<span class="fries-badge">🍟 + Porción de<br>papas fritas</span>` : "")}
       ${hasPromo ? `<span class="promo-pill">🔥 ${pct}% OFF</span>` : ""}
       ${isSoldOut ? `<div class="soldout-overlay"><span class="soldout-badge">🚫 No disponible hoy</span></div>` : ""}
@@ -2162,9 +2338,62 @@ function renderCatalog() {
    Actualiza la barra de abajo, los contadores de cada tarjeta, la lista del
    pedido y el total. Se llama cada vez que cambia algo del carrito.
    ⚠ NO TOCAR: casi todo depende de esta función. ── */
+/* ═══════════════════════════════════════════════════════════
+   EXTRAS · ÚNICO lugar donde se definen los extras.
+   Los PRECIOS reales se cambian desde admin.html (se guardan en config.json → "extras").
+   Los precios de acá abajo se usan solo si config.json todavía no tiene "extras".
+   En el panel, un extra con precio 0 o vacío deja de ofrecerse.
+   Para sumar otro extra: agregá una línea acá (y en admin.html, en EXTRAS_ADMIN).
+   ═══════════════════════════════════════════════════════════ */
+const EXTRAS_DEF = [
+  { id: "carne",   nombre: "Carne",   emoji: "🥩", precio: 3000 },
+  { id: "bacon",   nombre: "Bacon",   emoji: "🥓", precio: 1500 },
+  { id: "cheddar", nombre: "Cheddar", emoji: "🧀", precio: 1000 }
+];
+const EXTRA_MAX = 5;            // máximo de cada extra por hamburguesa
+const EXTRA_NOTE_MS = 6000;     // cuánto dura el cartelito arriba a la derecha
+let EXTRAS = EXTRAS_DEF.slice();
+function leerExtras(cx) {
+  return EXTRAS_DEF.map(d => {
+    const v = cx && cx[d.id];
+    const precio = (v === undefined || v === null || v === "") ? d.precio : Math.max(0, Math.round(Number(v)) || 0);
+    return { ...d, precio };
+  }).filter(e => e.precio > 0);
+}
+const extrasBy = {};            // id de hamburguesa → [ {carne:1, bacon:0…}, … ]  (una entrada por unidad)
+const permiteExtras = p => !!p && !!p.foto && !p.duo && p.cat !== "bebidas" && !p.sinExtras && EXTRAS.length > 0;
+function syncExtras(ids) {
+  Object.keys(extrasBy).forEach(k => { if (!ids.includes(k)) delete extrasBy[k]; });
+  ids.forEach(k => {
+    if (!permiteExtras(find(k))) { delete extrasBy[k]; return; }
+    const arr = extrasBy[k] || (extrasBy[k] = []);
+    while (arr.length < cart[k]) arr.push({});
+    arr.length = cart[k];
+  });
+}
+const costoUnidad = u => EXTRAS.reduce((a, e) => a + (Number(u && u[e.id]) || 0) * e.precio, 0);
+const costoExtras = k => (extrasBy[k] || []).reduce((a, u) => a + costoUnidad(u), 0);
+const textoUnidad = u => EXTRAS.filter(e => u && u[e.id] > 0).map(e => `${e.nombre} x${u[e.id]}`).join(", ");
+function unidadesExtrasHTML(k) {
+  if (!permiteExtras(find(k)) || !extrasBy[k]) return "";
+  return `<div class="ex-units">` + extrasBy[k].map((u, i) => {
+    const tx = textoUnidad(u), c = costoUnidad(u);
+    return `<div class="ex-unit${tx ? " has" : ""}"><span>${cart[k] > 1 ? `Unidad ${i + 1}: ` : ""}${tx ? `➕ ${tx} (+${money(c)})` : "Sin extras"}</span><button type="button" class="ex-edit" data-exopen="${k}" data-unit="${i}">${tx ? "Editar" : "+ Extras"}</button></div>`;
+  }).join("") + `</div>`;
+}
+function extrasLineas(k) {
+  if (!permiteExtras(find(k)) || !extrasBy[k]) return "";
+  let out = "";
+  extrasBy[k].forEach((u, i) => {
+    const tx = textoUnidad(u);
+    if (tx) out += `\n   ➕ ${cart[k] > 1 ? `Unidad ${i + 1} · ` : ""}Extras: ${tx} (+${money(costoUnidad(u))})`;
+  });
+  return out;
+}
+
 /* ── GASEOSAS DE LAS PROMOS DÚO: hay que elegirlas sí o sí (2 por cada promo en el pedido) ── */
 const drinkPick = {};   // id de la promo → ["Pepsi 500 ml", "", ...]
-const gaseosaOpciones = () => PRODUCTOS.filter(p => p.cat === "bebidas" && !estaOculto(p) && p.disponible !== false && !/x\s*2\s*$/i.test(p.nombre)).map(p => p.nombre);
+const gaseosaOpciones = () => PRODUCTOS.filter(p => p.cat === "bebidas" && !estaOculto(p) && p.disponible !== false && !p.sinPromo && !/x\s*2\s*$/i.test(p.nombre)).map(p => p.nombre);
 function syncPicks(ids) {
   const opts = gaseosaOpciones();
   Object.keys(drinkPick).forEach(k => { if (!ids.includes(k)) delete drinkPick[k]; });
@@ -2178,8 +2407,9 @@ function syncPicks(ids) {
 
 function draw(animatedId = null) {
   const ids = Object.keys(cart).filter(k => cart[k] > 0 && find(k) && find(k).disponible !== false);
+  syncExtras(ids);
   const n = ids.reduce((a, k) => a + cart[k], 0);
-  const t = ids.reduce((a, k) => a + cart[k] * find(k).precio, 0);
+  const t = ids.reduce((a, k) => a + cart[k] * find(k).precio + costoExtras(k), 0);
 
   $("#bar").classList.toggle("on", n > 0);
   $("#bn").textContent = n + (n == 1 ? " producto" : " productos") + " · Ver pedido";
@@ -2218,15 +2448,17 @@ function draw(animatedId = null) {
           ${opts.map(o => `<option${o === v ? " selected" : ""}>${o}</option>`).join("")}
         </select>`).join("") + `</div>`;
     }
-    return `<div class="it">
+    const exU = unidadesExtrasHTML(k);
+    return `<div class="it${exU ? " noline" : ""}">
       <span>${p.nombre}<em>${money(p.precio)} c/u</em></span>
       <button class="qb" data-rem="${k}" aria-label="Quitar">−</button>
       <b class="q">${cart[k]}</b>
       <button class="qb" data-add="${k}" aria-label="Sumar">+</button>
-    </div>${pick}`;
+    </div>${exU}${pick}`;
   }).join("");
 
   if (!n) closeSheet();
+  if (exSel) renderExtrasSheet();
   return { ids, t };
 }
 
@@ -2266,6 +2498,9 @@ function addItemWithJuice(id, clientX, clientY) {
   $("#bar").classList.remove("bump");
   void $("#bar").offsetWidth;
   $("#bar").classList.add("bump");
+
+  // ¿Deseás agregar extras? (cartelito arriba a la derecha)
+  if (permiteExtras(prod) && !exSel) ofrecerExtras(id, cart[id] - 1);
 }
 
 /* ── CLICS EN LOS BOTONES + / − DE TODA LA PÁGINA (un solo oyente para todos) ── */
@@ -2394,6 +2629,7 @@ $("#send").onclick = () => {
     if (pk && pk.length && pk.every(Boolean)) {
       for (let u = 0; u < cart[k]; u++) l += `\n   🥤 ${cart[k] > 1 ? `Promo ${u + 1}: ` : ""}${pk[u * 2]} + ${pk[u * 2 + 1]}`;
     }
+    l += extrasLineas(k);
     return l;
   }).join("\n");
   let m = `${headerLines}\n${itemsLines}\n\n💰 *Total: ${money(t)}*`;
@@ -2452,6 +2688,73 @@ $("#send").onclick = () => {
     }, 650);
   }, 1380);
 };
+
+/* ═══════════════════════════════════════════════════════════
+   EXTRAS · cartelito + mini panel
+   ═══════════════════════════════════════════════════════════ */
+let exSel = null;      // { id, unit } → hamburguesa/unidad que se está editando en el mini panel
+let exOffer = null;    // { id, unit } → a quién se le ofreció en el cartelito
+let exNoteTimer = null;
+
+function ocultarAvisoExtras() {
+  $("#exNote").classList.remove("show");
+  clearTimeout(exNoteTimer);
+}
+function ofrecerExtras(id, unit) {
+  const p = find(id);
+  if (!permiteExtras(p)) return;
+  exOffer = { id: String(id), unit };
+  $("#exNoteS").textContent = `${p.nombre} · ${EXTRAS.map(e => `${e.nombre} +${money(e.precio)}`).join(" · ")}`;
+  const n = $("#exNote");
+  n.classList.remove("show"); void n.offsetWidth; n.classList.add("show");
+  clearTimeout(exNoteTimer);
+  exNoteTimer = setTimeout(ocultarAvisoExtras, EXTRA_NOTE_MS);
+}
+function abrirExtras(id, unit) {
+  id = String(id);
+  if (!permiteExtras(find(id)) || !cart[id] || unit >= cart[id]) return;
+  exSel = { id, unit };
+  ocultarAvisoExtras();
+  renderExtrasSheet();
+  $("#exSheet").classList.add("on");
+  playSoftTick(420);
+}
+function cerrarExtras() {
+  exSel = null;
+  $("#exSheet").classList.remove("on");
+}
+function renderExtrasSheet() {
+  if (!exSel) return;
+  const { id, unit } = exSel, p = find(id);
+  if (!p || !cart[id] || unit >= cart[id] || !EXTRAS.length) { cerrarExtras(); return; }
+  const u = (extrasBy[id] || [])[unit] || {};
+  $("#exTitle").textContent = "Extras · " + p.nombre;
+  $("#exSub").textContent = cart[id] > 1 ? `Para la unidad ${unit + 1} de ${cart[id]}` : "Sumale lo que quieras a tu hamburguesa";
+  $("#exRows").innerHTML = EXTRAS.map(e => `<div class="ex-row">
+      <span class="ex-n">${e.emoji} ${e.nombre}<small>+${money(e.precio)} c/u</small></span>
+      <div class="ex-step"><button type="button" data-ex="${e.id}" data-d="-1" aria-label="Quitar ${e.nombre}">−</button><b>${u[e.id] || 0}</b><button type="button" data-ex="${e.id}" data-d="1" aria-label="Sumar ${e.nombre}">+</button></div>
+    </div>`).join("");
+  $("#exTot").textContent = money(costoUnidad(u));
+}
+$("#exRows").addEventListener("click", e => {
+  const b = e.target.closest("button[data-ex]"); if (!b || !exSel) return;
+  const { id, unit } = exSel, arr = extrasBy[id]; if (!arr || !arr[unit]) return;
+  const key = b.dataset.ex, d = Number(b.dataset.d);
+  const cur = arr[unit][key] || 0, nv = Math.max(0, Math.min(EXTRA_MAX, cur + d));
+  if (nv === cur) { playSoftTick(160); return; }
+  if (nv) arr[unit][key] = nv; else delete arr[unit][key];
+  if (d > 0) { playAddSound(); if (navigator.vibrate) navigator.vibrate(10); } else playSoftTick(230);
+  draw();    // actualiza total, barra de abajo, pedido y este mini panel
+});
+$("#exYes").onclick = () => { const o = exOffer; ocultarAvisoExtras(); if (o) abrirExtras(o.id, o.unit); };
+$("#exNo").onclick = () => { playSoftTick(260); ocultarAvisoExtras(); };
+$("#exDone").onclick = () => { playSoftTick(380); cerrarExtras(); };
+$("#exX").onclick = () => cerrarExtras();
+document.addEventListener("keydown", e => { if (e.key === "Escape" && exSel) cerrarExtras(); });
+document.addEventListener("click", e => {          // botón "+ Extras / Editar" dentro de Tu pedido
+  const b = e.target.closest("[data-exopen]"); if (!b) return;
+  abrirExtras(b.dataset.exopen, Number(b.dataset.unit));
+});
 
 // iOS Safari ignora user-scalable=no: bloqueamos el zoom por pellizco a mano
 ["gesturestart", "gesturechange", "gestureend"].forEach(ev =>
@@ -2548,16 +2851,17 @@ function aplicarEstado(c) {
   CERRADO = !!(c && c.cerrado);
   document.body.classList.toggle("cerrado", CERRADO);
   ENVIO = { min: Math.max(0, Number(c && c.envioMin) || 0), max: Math.max(0, Number(c && c.envioMax) || 0) };
+  EXTRAS = leerExtras(c && c.extras);
   pintarEnvio();
 }
-// N° de pedido: siempre empieza con 0 y sale de la fecha/hora de Argentina (día + hhmmss), ej: 022-214305.
+// N° de pedido: siempre empieza con 0 y sale de la fecha/hora de Argentina (día + mes + hhmmss), ej: 02211-214305.
 // Así es único sin necesitar servidor y además te dice cuándo se hizo.
 function nuevoPedido() {
   const f = new Intl.DateTimeFormat("es-AR", { timeZone: "America/Argentina/Buenos_Aires", hour12: false,
     year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
   const o = {}; f.formatToParts(new Date()).forEach(x => { o[x.type] = x.value; });
   const hh = o.hour === "24" ? "00" : o.hour;
-  return { num: `0${o.day}-${hh}${o.minute}${o.second}`, hora: `${hh}:${o.minute}`, fecha: `${o.day}/${o.month}/${o.year}` };
+  return { num: `0${o.day}${o.month}-${hh}${o.minute}${o.second}`, hora: `${hh}:${o.minute}`, fecha: `${o.day}/${o.month}/${o.year}` };
 }
 async function leerJSON(url) {
   const ctl = new AbortController();
@@ -2573,38 +2877,11 @@ async function revisarEstado() {
   if (!c) return;
   const cambio = !!c.cerrado !== CERRADO;
   aplicarEstado(c);
-  if (cambio) renderCatalog();
+  if (cambio) renderCatalog(); else draw();
 }
 (async () => {
   const [d, c] = await Promise.all([leerJSON("menu.json"), leerJSON("config.json")]);
   if (Array.isArray(d) && d.length) PRODUCTOS = normalizarProductos(d);
-  // ── MODO DEMO: los precios cambian solos cada pocos segundos (todo está acá adentro, sin depender de otros scripts) ──
-  const r500 = n => Math.max(500, Math.round(n / 500) * 500);
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  PRODUCTOS.forEach(p => {
-    p._base = /x2/i.test(p.nombre) ? 4000 : p.cat === "bebidas" ? 2500 : p.cat === "promos" ? 24000 : (Number(p.precio) > 0 && Number(p.precio) < 30000 ? Number(p.precio) : 12000);
-    p._promo = p.cat === "promos" || Math.random() < .35;
-  });
-  const moverPrecios = () => {
-    PRODUCTOS.forEach(p => {
-      const actual = Number(p.precio) > 0 && Number(p.precio) < 100000 && p._vivo ? p.precio : p._base * rnd(.8, 1.25);
-      p.precio = r500(Math.min(p._base * 1.5, Math.max(p._base * .7, actual * rnd(.9, 1.1))));
-      p._vivo = true;
-      p.antes = p._promo ? r500(p.precio * rnd(1.12, 1.3)) : undefined;
-    });
-  };
-  moverPrecios();
-  // ── EFECTO "BUG": todos los precios que se ven (tarjetas, bebidas, carrito, totales) cambian en vivo y nunca se sabe cuánto vale ──
-  const glitch = () => {
-    if (document.hidden) return;
-    const val = () => r500(rnd(1000, 34000));
-    const put = (el, txt) => { if (el && Math.random() < .65) el.textContent = txt; };
-    document.querySelectorAll(".price, .old-price").forEach(e => put(e, money(val())));
-    document.querySelectorAll(".drink small").forEach(e => { const s = e.querySelector("s"); put(s || e, money(val())); });
-    document.querySelectorAll(".it em").forEach(e => put(e, money(val()) + " c/u"));
-    document.querySelectorAll("#bt, #tt").forEach(e => put(e, money(val() * 3)));
-  };
-  setInterval(glitch, window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? 1500 : 90);
   aplicarEstado(c);
   renderCatalog();
   setInterval(revisarEstado, 120000);
@@ -2612,45 +2889,176 @@ async function revisarEstado() {
 })();
 </script>
 
-
-
-<!-- ═══ MODO DEMO (portfolio de Tomás Anfossi): precios al azar + teléfono al enviar ═══ -->
+<!-- ═══════════ VISOR 360° DE HAMBURGUESAS ═══════════
+     Se activa solo en los productos de menu.json que tengan  "giro": 48  (cantidad de frames).
+     Frames:  fotos/360/<nombre-con-guiones>/001.webp, 002.webp …  (o  "giroDir":"fotos/360/otra-carpeta"). -->
 <style>
-.demo-ov{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.82);padding:16px}
-.demo-ov.on{display:flex}
-.demo-box{background:#161616;border:1.5px solid #ffa726;border-radius:18px;max-width:380px;width:100%;padding:24px 22px;text-align:center;color:#f2f2f2;font-family:system-ui,sans-serif;box-shadow:0 0 40px rgba(255,167,38,.25)}
-.demo-box h3{margin:0 0 8px;font-size:20px;color:#ffa726}.demo-box p{margin:0 0 14px;font-size:14px;line-height:1.5;color:#b5b5b5}
-.demo-tel{display:block;font-size:26px;font-weight:900;letter-spacing:.5px;margin:6px 0 16px;color:#fff}
-.demo-btn{display:block;padding:12px;border-radius:12px;font-weight:800;text-decoration:none;margin-bottom:8px;border:0;width:100%;font-size:15px;cursor:pointer}
-.demo-wa{background:#25d366;color:#04210f}.demo-call{background:#ffa726;color:#000}.demo-x{background:#262626;color:#ddd}
-.price,.old-price,.drink small,#bt,#tt{font-variant-numeric:tabular-nums}
-.demo-tag{display:inline-block;font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;background:rgba(255,167,38,.15);color:#ffa726;margin-bottom:10px}
+.b360 { position:absolute; z-index:2; bottom:46px; left:14px; background:rgba(0,0,0,.82); border:1.5px solid var(--or); color:var(--or); font-weight:900; font-size:12px; letter-spacing:.4px; border-radius:999px; padding:5px 11px; backdrop-filter:blur(8px); box-shadow:0 4px 14px rgba(0,0,0,.5); pointer-events:none; }
+.burger.has360 .ph { cursor:pointer; }
+.v360 { position:fixed; inset:0; z-index:50; display:flex; flex-direction:column; background:rgba(5,5,5,.98); opacity:0; visibility:hidden; transition:opacity .25s, visibility .25s; }
+.v360.on { opacity:1; visibility:visible; }
+.v360-x { position:absolute; z-index:3; top:calc(14px + env(safe-area-inset-top,0px)); right:14px; width:44px; height:44px; border-radius:50%; border:1.5px solid var(--line); background:rgba(17,17,17,.9); color:#fff; font-size:26px; line-height:1; cursor:pointer; }
+.v360-stage { position:relative; flex:1; min-height:0; touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none; }
+.v360-stage.drag { cursor:grabbing; }
+.v360-stage canvas { width:100%; height:100%; object-fit:contain; display:block; }
+.v360-bar { position:absolute; top:0; left:0; height:3px; width:0; background:var(--or); box-shadow:0 0 10px var(--or-glow); transition:width .2s, opacity .4s; }
+.v360-hint { position:absolute; left:0; right:0; bottom:14px; text-align:center; color:var(--or); font-weight:800; font-size:14px; letter-spacing:.3px; text-shadow:0 0 12px var(--or-glow); pointer-events:none; opacity:0; transition:opacity .4s; }
+.v360.ready .v360-hint { opacity:1; }
+.v360.touched .v360-hint { opacity:0; }
+.v360.ready .v360-bar { opacity:0; }
+.v360-info { padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px)); background:var(--card); border-top:1px solid var(--line); }
+.v360-info h3 { margin:0 0 4px; font-size:20px; }
+.v360-info p { margin:0 0 12px; color:var(--mut); font-size:13.5px; line-height:1.4; }
+.v360-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.v360-row s { color:var(--mut); font-size:13px; margin-right:6px; }
+.v360-row .price { font-size:22px; font-weight:900; color:var(--or); }
+.v360-row small { display:block; color:var(--mut); font-size:12px; }
 </style>
 <script>
-const DEMO_TEL = "2984 333857", DEMO_WA = "5492984333857";
-function precioDemo(lista){            // cada vez que se abre la página los precios cambian al azar (es una demo)
-  const r = (a, b) => a + Math.random() * (b - a), r500 = n => Math.max(500, Math.round(n / 500) * 500);
-  lista.forEach(p => {
-    const base = /x2/i.test(p.nombre) ? 4000 : (p.cat === "bebidas" ? 2500 : (p.cat === "promos" ? 24000 : 12000));
-    const unit = /x2/i.test(p.nombre) ? 1 : 1;
-    p.precio = r500(base * r(.75, 1.4) * unit);
-    p.antes = (p.cat === "promos" || Math.random() < .35) ? r500(p.precio * r(1.12, 1.3)) : undefined;
-  });
-}
 (() => {
-  const ov = document.createElement("div"); ov.className = "demo-ov";
-  ov.innerHTML = `<div class="demo-box"><span class="demo-tag">PROYECTO DEMO</span><h3>Esta web es un proyecto de portfolio</h3>
-    <p>Los precios son ficticios y cambian al azar. ¿Te gustó y querés algo así para tu negocio? Hablame directo:</p>
-    <b class="demo-tel">📞 ${DEMO_TEL}</b>
-    <a class="demo-btn demo-wa" href="https://wa.me/${DEMO_WA}?text=${encodeURIComponent("Hola Tomás, vi la demo de ROST en tu portfolio y me interesa conversar.")}" target="_blank" rel="noopener">Escribime por WhatsApp</a>
-    <a class="demo-btn demo-call" href="tel:+${DEMO_WA}">Llamar ahora</a>
-    <button class="demo-btn demo-x">Seguir mirando la demo</button></div>`;
-  document.body.appendChild(ov);
-  ov.addEventListener("click", e => { if (e.target === ov || e.target.closest(".demo-x")) ov.classList.remove("on"); });
+  const SENTIDO = 1;            // si al deslizar gira para el lado contrario, cambiá a -1
+  const AUTO = 0.007;           // giro automático (frames por milisegundo)
+  const ROOT = "fotos/360/";
+  const pad = i => String(i).padStart(3, "0");
+
+  const root = document.createElement("div");
+  root.className = "v360";
+  root.setAttribute("role", "dialog");
+  root.setAttribute("aria-modal", "true");
+  root.innerHTML = `
+    <button class="v360-x" aria-label="Cerrar">×</button>
+    <div class="v360-stage">
+      <canvas width="720" height="540"></canvas>
+      <div class="v360-bar"></div>
+      <div class="v360-hint">👆 Deslizá para girarla</div>
+    </div>
+    <div class="v360-info">
+      <h3></h3><p></p>
+      <div class="v360-row">
+        <div><span class="old"></span><span class="price"></span><small></small></div>
+        <button class="add"></button>
+      </div>
+    </div>`;
+  document.body.appendChild(root);
+
+  const $v = s => root.querySelector(s);
+  const stage = $v(".v360-stage"), cv = $v("canvas"), ctx = cv.getContext("2d"), bar = $v(".v360-bar");
+  const addBtn = $v(".add");
+
+  let frames = [], n = 0, pos = 0, vel = 0, ready = false, dragging = false;
+  let lastX = 0, lastT = 0, idleAt = 0, raf = 0, lastTs = 0, token = 0, curId = null;
+
+  const paint = () => {
+    if (!n) return;
+    const im = frames[((Math.round(pos) % n) + n) % n];
+    if (im) ctx.drawImage(im, 0, 0, cv.width, cv.height);
+  };
+  const sizeTo = im => { cv.width = im.naturalWidth; cv.height = im.naturalHeight; };
+  const load = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+
+  function syncInfo() {
+    const p = find(curId); if (!p) return;
+    const en = cart[p.id] || 0;
+    $v("small").textContent = en ? en + " en tu pedido" : "";
+    addBtn.dataset.add = p.id;
+    if (CERRADO) { addBtn.disabled = true; addBtn.textContent = "Cerrado"; }
+    else if (p.disponible === false) { addBtn.disabled = true; addBtn.textContent = "Agotada"; }
+    else { addBtn.disabled = false; addBtn.textContent = "Agregar"; }
+  }
+
+  function tick(ts) {
+    raf = requestAnimationFrame(tick);
+    const dt = Math.min(50, ts - (lastTs || ts)); lastTs = ts;
+    if (!ready || dragging) return;
+    if (Math.abs(vel) > 0.001) { pos += vel * dt; vel *= Math.exp(-dt / 400); }
+    else { vel = 0; if (ts > idleAt) pos += AUTO * dt * SENTIDO; }
+    paint();
+  }
+
+  async function abrir360(p) {
+    const t = ++token;
+    curId = p.id; n = Number(p.giro); frames = new Array(n); pos = 0; vel = 0; idleAt = 0; ready = false;
+    root.classList.remove("ready", "touched");
+    bar.style.width = "0";
+    $v("h3").textContent = p.nombre;
+    $v("p").textContent = p.desc || "";
+    const hasPromo = p.antes && Number(p.antes) > Number(p.precio);
+    $v(".old").innerHTML = hasPromo ? `<s>${money(p.antes)}</s>` : "";
+    $v(".price").textContent = money(p.precio);
+    syncInfo();
+    root.classList.add("on");
+    document.body.style.overflow = "hidden";
+    history.pushState({ v360: 1 }, "");
+    lastTs = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+
+    const base = (p.giroDir || ROOT + slug(p.nombre)).replace(/\/$/, "") + "/";
+    const f0 = await load(base + pad(1) + ".webp");
+    if (t !== token) return;
+    if (!f0) {                                   // sin frames → se ve la foto normal, sin giro
+      const ph = await load(p.foto); if (t !== token) return;
+      if (ph) { sizeTo(ph); frames = [ph]; n = 1; paint(); }
+      return;
+    }
+    sizeTo(f0); frames[0] = f0; paint();
+    let done = 1;
+    await Promise.all(Array.from({ length: n - 1 }, async (_, k) => {
+      const im = await load(base + pad(k + 2) + ".webp");
+      if (t !== token) return;
+      frames[k + 1] = im; done++; bar.style.width = (done / n * 100) + "%";
+    }));
+    if (t !== token) return;
+    if (frames.some(x => !x)) { frames = [f0]; n = 1; paint(); return; }   // falta algún frame → foto fija
+    ready = true; root.classList.add("ready");
+  }
+
+  function cerrar360(desdeAtras) {
+    if (!root.classList.contains("on")) return;
+    root.classList.remove("on"); token++; ready = false;
+    cancelAnimationFrame(raf);
+    document.body.style.overflow = "";
+    if (!desdeAtras && history.state && history.state.v360) history.back();
+  }
+
+  stage.addEventListener("pointerdown", e => {
+    if (!ready) return;
+    dragging = true; vel = 0; lastX = e.clientX; lastT = e.timeStamp;
+    stage.setPointerCapture(e.pointerId); stage.classList.add("drag"); root.classList.add("touched");
+  });
+  stage.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const ppf = (stage.clientWidth / n) * 1.6;             // píxeles que hay que deslizar por frame
+    const df = (e.clientX - lastX) / ppf * SENTIDO;
+    const dt = Math.max(1, e.timeStamp - lastT);
+    pos += df; vel = 0.7 * vel + 0.3 * (df / dt);
+    lastX = e.clientX; lastT = e.timeStamp; paint();
+  });
+  const soltar = e => {
+    if (!dragging) return;
+    dragging = false; stage.classList.remove("drag");
+    if (e.timeStamp - lastT > 80) vel = 0;                  // si frenó antes de soltar, no sigue
+    idleAt = performance.now() + 3000;                      // 3 s quieta → vuelve a girar sola
+  };
+  stage.addEventListener("pointerup", soltar);
+  stage.addEventListener("pointercancel", soltar);
+
+  $v(".v360-x").addEventListener("click", () => cerrar360());
+  addBtn.addEventListener("click", () => setTimeout(syncInfo, 0));
+  window.addEventListener("popstate", () => cerrar360(true));
+  document.addEventListener("keydown", e => {
+    if (!root.classList.contains("on")) return;
+    if (e.key === "Escape") cerrar360();
+    if (ready && e.key === "ArrowLeft") { pos -= 1; idleAt = performance.now() + 3000; paint(); }
+    if (ready && e.key === "ArrowRight") { pos += 1; idleAt = performance.now() + 3000; paint(); }
+  });
+
+  // Tocar la foto de una hamburguesa con "giro" abre el visor (los botones siguen andando como siempre)
   document.addEventListener("click", e => {
-    if (!e.target.closest("#send")) return;
-    e.preventDefault(); e.stopImmediatePropagation(); ov.classList.add("on");
-  }, true);
+    if (e.target.closest("button")) return;
+    const ph = e.target.closest(".burger .ph"); if (!ph) return;
+    const card = ph.closest("[data-card]");
+    const p = card && find(card.dataset.card);
+    if (p && Number(p.giro) > 1) abrir360(p);
+  });
 })();
 </script>
 </body>
