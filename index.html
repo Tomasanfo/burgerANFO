@@ -1395,10 +1395,10 @@ html.sp-lock, html.sp-lock body { overflow: hidden; }
 .sp-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; user-select: none; }
 /* hamburguesa apagada: el tubo de vidrio sin luz */
 .sp-off { opacity: .16; filter: grayscale(1) brightness(.9); }
-/* letras R, S y T: se recortan a los lados de la hamburguesa para que el logo arranque con la hamburguesa sola */
+/* letras ANF: se recortan para que el logo arranque con la hamburguesa sola y después aparezcan las letras */
 .sp-letters { opacity: 0; }
-.sp-l { clip-path: inset(0 75.06% 0 0); }
-.sp-r { clip-path: inset(0 0 0 54.72%); }
+/* letras A, N y F (todo lo que está a la izquierda de la hamburguesa, que arranca en x=655 de 890 px) */
+.sp-l { clip-path: inset(0 27.19% 0 0); }
 .sp-neon, .sp-glow, .sp-letters { will-change: opacity; }
 .sp-neon, .sp-letters { transform: translateZ(0); }
 .sp-neon { opacity: 0; }
@@ -1535,7 +1535,6 @@ window.resolveRealPhoto = function(img) {
   <div class="sp-stage">
     <img class="sp-img sp-off" src="logo-rost-burger.png" onerror="this.onerror=null;this.src='fotos/logo-rost-burger.png'" alt="" width="890" height="280">
     <img class="sp-img sp-letters sp-l" src="logo-rost-removebg-preview.png" onerror="this.onerror=null;this.src='fotos/logo-rost-removebg-preview.png'" alt="" width="890" height="280">
-    <img class="sp-img sp-letters sp-r" src="logo-rost-removebg-preview.png" onerror="this.onerror=null;this.src='fotos/logo-rost-removebg-preview.png'" alt="" width="890" height="280">
     <img class="sp-img sp-neon sp-outer" src="logo-rost-neon-grueso.png" onerror="this.onerror=null;this.src='fotos/logo-rost-neon-grueso.png'" alt="" width="890" height="280">
     <img class="sp-img sp-neon sp-core" src="logo-rost-neon-nucleo.png" onerror="this.onerror=null;this.src='fotos/logo-rost-neon-nucleo.png'" alt="" width="890" height="280">
   </div>
