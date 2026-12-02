@@ -1453,6 +1453,7 @@ html.sp-lock, html.sp-lock body { overflow: hidden; }
 .ex-sheet { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); max-width: 548px; margin: 0 auto; z-index: 65;
   background: #141414; border: 1.5px solid rgba(255,167,38,.6); border-radius: 22px; padding: 14px 16px 16px;
   box-shadow: 0 -6px 34px rgba(0,0,0,.8), 0 0 22px rgba(255,167,38,.18);
+  max-height: calc(100vh - 24px - env(safe-area-inset-bottom, 0px)); max-height: calc(100dvh - 24px - env(safe-area-inset-bottom, 0px)); overflow-y: auto; overscroll-behavior: contain;
   transform: translateY(125%); transition: transform .34s cubic-bezier(.22,1,.36,1); }
 .ex-sheet.on { transform: none; }
 .ex-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
@@ -2347,7 +2348,9 @@ function renderCatalog() {
 const EXTRAS_DEF = [
   { id: "carne",   nombre: "Carne",   emoji: "🥩", precio: 3000 },
   { id: "bacon",   nombre: "Bacon",   emoji: "🥓", precio: 1500 },
-  { id: "cheddar", nombre: "Cheddar", emoji: "🧀", precio: 1000 }
+  { id: "cheddar", nombre: "Cheddar", emoji: "🧀", precio: 1000 },
+  { id: "pepinillos", nombre: "Pepinillos", emoji: "🥒", precio: 1000 },
+  { id: "cebolla", nombre: "Cebolla caramelizada", emoji: "🧅", precio: 1500 }
 ];
 const EXTRA_MAX = 5;            // máximo de cada extra por hamburguesa
 const EXTRA_NOTE_MS = 6000;     // cuánto dura el cartelito arriba a la derecha
