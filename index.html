@@ -1771,7 +1771,7 @@ window.resolveRealPhoto = function(img) {
    Ejemplo Argentina (Río Negro, 0298 15-412345): "5492984412345"
    Si queda vacío ("") el botón de pedir NO va a funcionar.
    ═══════════════════════════════════════════════════════════ */
-let WA_NUMBER = "549298333847";
+let WA_NUMBER = "5492984333857";
 
 /* ═══════════════════════════════════════════════════════════
    ✎ EDITÁ ACÁ ─ 2) CATEGORÍAS (las secciones del menú)
@@ -2618,7 +2618,7 @@ $("#send").onclick = () => {
 
   // Armar el mensaje de WhatsApp con Retiro o Envío + Dirección
   const ord = nuevoPedido();
-  let headerLines = `Hola! vi tu pagina!, igual te paso todo lo que pedi:\n🧾 *Pedido N°:* ${ord.num}\n🕒 *Hora:* ${ord.hora} hs · ${ord.fecha}\n`;
+  let headerLines = `Hola! acabo de probar tu pagina.\nEste es el pedido que armé 😄\n🧾 *Pedido N°:* ${ord.num}\n🕒 *Hora:* ${ord.hora} hs · ${ord.fecha}\n`;
   if (clientVal) headerLines += `👤 *Cliente:* ${clientVal}\n`;
   if (deliveryMode === "envio") {
     headerLines += `🛵 *Modalidad:* Envío a domicilio\n📍 *Dirección:* ${addressVal}\n`;
