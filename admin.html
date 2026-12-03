@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Admin · Rost</title>
+<title>Admin · ANFO</title>
 <link rel="icon" href="iconos/favicon.ico" sizes="48x48">
 <link rel="icon" href="iconos/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="96x96" href="iconos/favicon-96.png">
@@ -14,9 +14,22 @@
 :root{--bg:#0b0b0b;--card:#161616;--line:#2a2a2a;--tx:#f4f4f4;--mut:#9a9a9a;--or:#ffa726;--gr:#4cd37b;--rd:#ff5252}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 90px}
-.wrap{max-width:640px;margin:0 auto;padding:16px}
+.wrap{max-width:1400px;margin:0 auto;padding:16px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.col{min-width:0}
+.col>h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--or);margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.col h2:first-of-type{margin-top:4px}
+.colL .nums{flex-wrap:wrap}
+.colR h2{display:none}
+.exr{display:flex;align-items:flex-end;gap:12px;margin-top:10px}
+.exr label.n{flex:1;margin-top:0}
+.exr .sl{padding-bottom:6px;flex:none}
+.exr.off label.n{opacity:.45}
+.exr .st{font-size:11px;font-weight:700;color:var(--gr);min-width:62px}
+.exr.off .st{color:var(--rd)}
+.card.dirty{border-color:var(--or)}
+@media (max-width:980px){.cols{grid-template-columns:1fr;max-width:640px;margin:0 auto}}
 #login{max-width:640px;margin:0 auto}
-#panel.hide{display:none!important}
 h1{font-size:20px;margin:6px 0 2px;color:var(--or)}
 h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:22px 0 8px}
 p.s{color:var(--mut);font-size:13px;margin:4px 0 12px}
@@ -59,7 +72,7 @@ button:disabled{opacity:.45}
 .sw input:checked+span::after{transform:translateX(22px)}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#111;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none}
 .bar.on{display:block}
-.bar .in{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .in{max-width:1400px;margin:0 auto;display:flex;gap:10px;align-items:center}
 .bar span{flex:1;font-size:13px;color:var(--mut)}
 #msg{position:fixed;left:16px;right:16px;top:calc(10px + env(safe-area-inset-top));max-width:608px;margin:0 auto;padding:12px 14px;border-radius:12px;font-weight:600;display:none;z-index:9}
 #msg{cursor:pointer}
@@ -69,58 +82,12 @@ button:disabled{opacity:.45}
 .hide{display:none}
 ol{padding-left:18px;color:var(--mut);font-size:13px}
 ol b{color:var(--tx)}
-
-/* ── Encabezado y franja superior (estado del local + envío) ── */
-.hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
-button.sm{padding:8px 12px;font-size:13px;border-radius:10px}
-.strip{display:grid;gap:0}
-.tools{display:flex;align-items:flex-start;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;margin:2px 0 6px}
-details.help{font-size:13px;color:var(--mut);max-width:820px}
-details.help summary{cursor:pointer;color:var(--or);font-weight:600;list-style:none}
-details.help summary::-webkit-details-marker{display:none}
-details.help p{margin:6px 0 0}
-details.help b{color:var(--tx)}
-
-/* ── Pestañas (solo celulares / pantallas angostas) ── */
-.tabs{display:flex;gap:6px;margin:8px 0 6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0}
-.tabs button{flex:1;background:#1c1c1c;color:var(--mut);padding:11px 4px;font-size:14px;font-weight:700;border:1px solid var(--line)}
-.tabs button.on{background:var(--or);color:#111;border-color:var(--or)}
-.tabs button.dot::after{content:" ●";color:var(--or);font-size:11px}
-.tabs button.on.dot::after{color:#111}
-
-/* ── Columnas: Extras | Hamburguesas | Bebidas ── */
-.col{display:none}
-body[data-tab="ex"] .c-ex,body[data-tab="bg"] .c-bg,body[data-tab="dr"] .c-dr{display:block}
-.col-h{display:none}
-.exl{display:grid;gap:8px;margin-top:10px}
-.exr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;font-size:15px;color:var(--tx)}
-.exr span{font-weight:600}
-.exr input{width:130px;margin-top:0;text-align:right}
-
-@media (min-width:900px){
-  .wrap{max-width:1560px}
-  .bar .in{max-width:1560px}
-  .strip{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:0 10px}
-  .tabs{display:none}
-  .cols{display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,2.2fr) minmax(290px,1.3fr);gap:18px;align-items:start}
-  .col{display:flex!important;flex-direction:column;min-width:0;min-height:0}
-  .col-h{display:flex;align-items:baseline;justify-content:space-between;font-weight:800;font-size:15px;padding:0 2px 8px;margin-bottom:8px;border-bottom:2px solid var(--or)}
-  .col-h .n{font-size:12px;font-weight:700;color:var(--mut)}
-  /* con el panel abierto, la pantalla se usa entera: cada columna tiene su propio scroll */
-  body.app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-bottom:0}
-  body.app.has-bar{padding-bottom:76px}
-  body.app .wrap{flex:1;min-height:0;width:100%;display:flex;flex-direction:column}
-  body.app #panel{flex:1;min-height:0;display:flex;flex-direction:column}
-  body.app .cols{flex:1;min-height:0;align-items:stretch}
-  .col-scroll{flex:1;min-height:0;overflow-y:auto;padding:2px 8px 24px 2px;scrollbar-width:thin;scrollbar-color:#3a3a3a transparent}
-  .col-scroll h2{position:sticky;top:0;z-index:3;background:var(--bg);margin:0;padding:10px 0 8px}
-}
 </style>
 </head>
 <body>
 <div id="msg" role="status" aria-live="polite"></div>
 <div class="wrap">
-  <div class="hd"><h1>🍔 Panel del local</h1><button class="g sm hide" id="out">Cerrar sesión</button></div>
+  <h1>🍔 Panel del local</h1>
 
   <!-- LOGIN -->
   <div id="login" class="hide">
@@ -143,65 +110,50 @@ body[data-tab="ex"] .c-ex,body[data-tab="bg"] .c-bg,body[data-tab="dr"] .c-dr{di
     </ol>
   </div>
 
-  <!-- PANEL -->
+  <!-- PANEL · 3 columnas: extras/envío | promos y hamburguesas | bebidas -->
   <div id="panel" class="hide">
-    <div class="strip">
-      <div class="card status" id="statusCard">
-        <label class="sl"><span class="sw red"><input type="checkbox" id="zzz"><span></span></span><b id="zzzTxt">…</b></label>
-        <p class="s" id="zzzSub" style="margin:8px 0 0"></p>
-        <button class="g hide" id="cfgRetry" style="margin-top:10px">Reintentar</button>
-      </div>
-      <div class="card">
-        <b>🛵 Costo del envío</b>
-        <p class="s" style="margin:4px 0 0">Los clientes ven "El envío se cobra aparte" con este rango. Dejalo vacío para no mostrar precio.</p>
-        <div class="nums">
-          <label>Desde ($)<input type="number" inputmode="numeric" id="envMin" placeholder="ej. 1500"></label>
-          <label>Hasta ($)<input type="number" inputmode="numeric" id="envMax" placeholder="ej. 3000"></label>
-          <button id="envSave" style="margin-bottom:0">Guardar envío</button>
+    <div class="cols">
+      <section class="col colL">
+        <h3>➕ Extras y envío</h3>
+        <div class="card status" id="statusCard">
+          <label class="sl"><span class="sw red"><input type="checkbox" id="zzz"><span></span></span><b id="zzzTxt">…</b></label>
+          <p class="s" id="zzzSub" style="margin:8px 0 0"></p>
+          <button class="g hide" id="cfgRetry" style="margin-top:10px">Reintentar</button>
         </div>
-      </div>
-    </div>
-
-    <div class="tools">
-      <label class="sl" style="margin:0"><span class="sw"><input type="checkbox" id="showHid"><span></span></span>Mostrar productos ocultos (<span id="hidN">0</span>)</label>
-      <details class="help">
-        <summary>ℹ️ Cómo se usa</summary>
-        <p>Con las flechas <b>▲▼</b> cambiás el orden en que se muestran dentro de cada categoría (las promos siempre van primero).</p>
-        <p><b>Visible</b> apagado = el producto <b>no se muestra</b> en la página. <b>Hay stock</b> apagado = se muestra gris como <b>agotado</b> y no se puede pedir (las promos solo tienen "Visible"). Para una <b>oferta</b>, poné el precio nuevo en "Precio hoy" y el viejo en "Antes". Después tocá <b>Publicar</b>.</p>
-      </details>
-    </div>
-
-    <div class="tabs" role="tablist">
-      <button type="button" data-tab="ex">➕ Extras</button>
-      <button type="button" data-tab="bg" class="on">🍔 Hamburguesas</button>
-      <button type="button" data-tab="dr">🥤 Bebidas</button>
-    </div>
-
-    <div class="cols" id="cols">
-      <section class="col c-ex">
-        <div class="col-h"><span>➕ Extras</span></div>
-        <div class="col-scroll">
-          <div class="card">
-            <b>Precio de los extras</b>
-            <p class="s" style="margin:4px 0 0">Es lo que se suma a cada hamburguesa cuando el cliente agrega extras. Dejá en 0 (o vacío) un extra para que no se ofrezca.</p>
-            <div class="exl" id="exInputs"></div>
-            <div style="margin-top:14px"><button id="exSave">Guardar extras</button></div>
+        <div class="card" id="exCard">
+          <b>➕ Precio de los extras</b>
+          <p class="s" style="margin:4px 0 0">Es lo que se suma a cada hamburguesa cuando el cliente agrega extras. Apagá el interruptor de un extra cuando no lo tengas: deja de ofrecerse y se conserva su precio.</p>
+          <div id="exInputs"></div>
+        </div>
+        <div class="card" id="envCard">
+          <b>🛵 Costo del envío</b>
+          <p class="s" style="margin:4px 0 0">Los clientes ven "El envío se cobra aparte" con este rango. Dejalo vacío para no mostrar precio.</p>
+          <div class="nums">
+            <label>Desde ($)<input type="number" inputmode="numeric" id="envMin" placeholder="ej. 1500"></label>
+            <label>Hasta ($)<input type="number" inputmode="numeric" id="envMax" placeholder="ej. 3000"></label>
           </div>
         </div>
+        <p class="s">Los cambios de precios no se aplican hasta que toques <b>OK · Publicar</b> (barra de abajo).</p>
+        <div style="margin-top:10px"><button class="g" id="out">Cerrar sesión en este dispositivo</button></div>
       </section>
-      <section class="col c-bg">
-        <div class="col-h"><span>🍔 Hamburguesas</span><span class="n" id="nBg">0</span></div>
-        <div class="col-scroll" id="listBg"></div>
+
+      <section class="col colM">
+        <h3>🍔 Promos y hamburguesas</h3>
+        <p class="s">Con las flechas <b>▲▼</b> cambiás el orden dentro de cada categoría (las promos siempre van primero).</p>
+        <p class="s"><b>Visible</b> apagado = el producto <b>no se muestra</b>. <b>Hay stock</b> apagado = se muestra gris como <b>agotado</b> y no se puede pedir (las promos solo tienen "Visible"). Para una <b>oferta</b>, poné el precio nuevo en "Precio hoy" y el viejo en "Antes".</p>
+        <label class="sl" style="margin:0 0 4px"><span class="sw"><input type="checkbox" id="showHid"><span></span></span>Mostrar productos ocultos (<span id="hidN">0</span>)</label>
+        <div id="listM"></div>
       </section>
-      <section class="col c-dr">
-        <div class="col-h"><span>🥤 Bebidas</span><span class="n" id="nDr">0</span></div>
-        <div class="col-scroll" id="listDr"></div>
+
+      <section class="col colR">
+        <h3>🥤 Bebidas</h3>
+        <div id="listR"></div>
       </section>
     </div>
   </div>
 </div>
 
-<div class="bar" id="bar"><div class="in"><span id="cnt"></span><button class="g" id="undo">Descartar</button><button id="save">Publicar</button></div></div>
+<div class="bar" id="bar"><div class="in"><span id="cnt"></span><button class="g" id="undo">Descartar</button><button id="save">OK · Publicar</button></div></div>
 
 <script>
 const $ = s => document.querySelector(s);
@@ -257,7 +209,7 @@ function parseMenu(content) {
 }
 
 async function load() {
-  $("#login").classList.add("hide"); showPanel(false);
+  $("#login").classList.add("hide"); $("#panel").classList.add("hide");
   try {
     const r = await api("menu.json?t=" + Date.now());
     if (r.status === 401) throw new Error("Token inválido o vencido.");
@@ -265,7 +217,7 @@ async function load() {
     if (!r.ok) throw new Error(await ghErr(r));
     const j = await r.json();
     sha = j.sha; data = parseMenu(j.content); setOrig(data);
-    render(); showPanel(true);
+    render(); $("#panel").classList.remove("hide");
     loadCfg();
   } catch (e) {
     say(e.message || "No se pudo cargar", false);
@@ -273,20 +225,7 @@ async function load() {
   }
 }
 
-const LABEL = { promos: "Promociones", clasicas: "Clásicas", premium: "Premium", bebidas: "Bebidas" };
-/* muestra / oculta el panel (y activa el modo pantalla completa con columnas en la compu) */
-function showPanel(on) {
-  $("#panel").classList.toggle("hide", !on); $("#out").classList.toggle("hide", !on);
-  document.body.classList.toggle("app", on);
-  if (!on) document.body.classList.remove("has-bar");
-}
-/* pestañas (celular): Extras / Hamburguesas / Bebidas */
-function setTab(t) {
-  document.body.dataset.tab = t;
-  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-}
-document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest("button[data-tab]"); if (b) setTab(b.dataset.tab); });
-setTab("bg");
+const LABEL = { promos: "Promociones" };
 /* ── ORDEN: ▲▼ mueven el producto dentro de su categoría (el orden de menu.json es el orden en la página) ── */
 const vis = p => showHid || !p.oculto;
 const sameCat = p => data.filter(x => x.cat === p.cat && (x === p || vis(x)));
@@ -301,13 +240,7 @@ function move(p, dir) {
   render();
   const A = rowEl(p.id), B = rowEl(o.id); if (!A || !B) return;
   // la tarjeta movida se queda en el mismo lugar de la pantalla (bajo tu dedo)
-  if (a0) {
-    const dy = A.getBoundingClientRect().top - a0.top;
-    if (dy) {
-      const sc = A.closest(".col-scroll"), inner = sc && getComputedStyle(sc).overflowY !== "visible";
-      (inner ? sc : window).scrollBy({ top: dy, behavior: "instant" });
-    }
-  }
+  if (a0) { const dy = A.getBoundingClientRect().top - a0.top; if (dy) window.scrollBy({ top: dy, behavior: "instant" }); }
   // la vecina se desliza suave a su nuevo lugar
   if (b0 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const dy = b0.top - B.getBoundingClientRect().top;
@@ -316,20 +249,21 @@ function move(p, dir) {
   // la movida brilla un instante para que sepas cuál es
   A.classList.remove("moved"); void A.offsetWidth; A.classList.add("moved");
 }
-$("#cols").addEventListener("click", e => {
+const onListClick = e => {
   const b = e.target.closest("[data-mv]"); if (!b || b.disabled) return;
   const p = data.find(x => x.id == b.closest(".row").dataset.id);
   move(p, b.dataset.mv === "up" ? -1 : 1);
-});
+};
+["#listM", "#listR"].forEach(sel => $(sel).addEventListener("click", onListClick));
 $("#showHid").addEventListener("change", e => { showHid = e.target.checked; render(); });
 
 /* ── ESTADO DEL LOCAL + ENVÍO · se guardan aparte en config.json ── */
 function paintCfg() {
   const ok = cfgOk;
   $("#zzz").checked = !!cfg.cerrado; $("#zzz").disabled = !ok;
-  $("#envSave").disabled = !ok; $("#envMin").disabled = !ok; $("#envMax").disabled = !ok;
+  $("#envMin").disabled = !ok; $("#envMax").disabled = !ok;
   $("#cfgRetry").classList.toggle("hide", ok);
-  $("#exSave").disabled = !ok; document.querySelectorAll("#exInputs input").forEach(i => (i.disabled = !ok));
+  document.querySelectorAll("#exInputs input").forEach(i => (i.disabled = !ok));
   $("#zzzTxt").textContent = !ok ? "⚠️ No pude leer el estado" : cfg.cerrado ? "😴 Zzz · CERRADO" : "🟢 ABIERTO";
   $("#zzzSub").textContent = !ok ? "No sé si el local figura abierto o cerrado. Tocá Reintentar antes de cambiar nada."
     : cfg.cerrado ? "La página se ve, pero nadie puede hacer pedidos. Apagá el interruptor para abrir." : "Tomando pedidos. Prendé el interruptor (zzz) cuando cierres.";
@@ -344,7 +278,7 @@ async function loadCfg() {
     else if (r.status === 404) { cfg = { cerrado: false }; cfgSha = ""; cfgOk = true; } // todavía no existe: se crea al primer cambio
     else say((await ghErr(r)) + " No pude leer el estado del local.", false);
   } catch (e) { say("No pude leer el estado del local (¿sin conexión?). Tocá Reintentar.", false); }
-  paintCfg(); paintEnv(); paintExtras();
+  paintCfg(); paintEnv(); paintExtras(); refreshBar();
 }
 async function putCfg(next, message) {
   const r = await api("config.json", {
@@ -370,56 +304,25 @@ $("#zzz").addEventListener("change", async e => {
   paintCfg();
 });
 
-$("#envSave").onclick = async () => {
-  const mn = $("#envMin").value.trim(), mx = $("#envMax").value.trim();
-  const a = mn === "" ? 0 : Math.round(Number(mn)), b = mx === "" ? 0 : Math.round(Number(mx));
-  if (isNaN(a) || isNaN(b) || a < 0 || b < 0) return say("Poné números válidos.", false);
-  if (a && b && b < a) return say('El "Hasta" tiene que ser mayor o igual al "Desde".', false);
-  const btn = $("#envSave"); btn.disabled = true;
-  try {
-    const next = { ...cfg }; delete next.envioMin; delete next.envioMax;
-    if (a) next.envioMin = a;
-    if (b) next.envioMax = b;
-    await putCfg(next, "Envío: rango de precio");
-    paintEnv();
-    say("Envío guardado 🛵 En 1–2 minutos lo ven los clientes.");
-  } catch (err) { say(err.message, false); }
-  btn.disabled = !cfgOk;
-};
-
 /* ── EXTRAS: precio de cada extra (se guarda en config.json → "extras") ──
    ⚠ Tienen que coincidir con EXTRAS_DEF del index.html (mismos id y precios de respaldo). */
 const EXTRAS_ADMIN = [
-  { id: "carne",      nombre: "Carne",                emoji: "🥩", precio: 3000 },
-  { id: "bacon",      nombre: "Bacon",                emoji: "🥓", precio: 1500 },
-  { id: "cheddar",    nombre: "Cheddar",              emoji: "🧀", precio: 1000 },
-  { id: "pepinillos", nombre: "Pepinillos",           emoji: "🥒", precio: 1000 },
-  { id: "cebolla",    nombre: "Cebolla caramelizada", emoji: "🧅", precio: 1500 }
+  { id: "carne",   nombre: "Carne",   emoji: "🥩", precio: 3000 },
+  { id: "bacon",   nombre: "Bacon",   emoji: "🥓", precio: 1500 },
+  { id: "cheddar", nombre: "Cheddar", emoji: "🧀", precio: 1000 },
+  { id: "pepinillos", nombre: "Pepinillos", emoji: "🥒", precio: 1000 },
+  { id: "cebolla", nombre: "Cebolla caramelizada", emoji: "🧅", precio: 1500 }
 ];
-$("#exInputs").innerHTML = EXTRAS_ADMIN.map(e => `<label class="exr"><span>${e.emoji} ${e.nombre} ($)</span><input type="number" inputmode="numeric" min="0" data-ex="${e.id}" placeholder="ej. ${e.precio}"></label>`).join("");
+$("#exInputs").innerHTML = EXTRAS_ADMIN.map(e => `<div class="exr" data-exrow="${e.id}"><label class="n">${e.emoji} ${e.nombre} ($)<input type="number" inputmode="numeric" min="0" data-ex="${e.id}" placeholder="ej. ${e.precio}"></label><label class="sl"><span class="sw"><input type="checkbox" data-exon="${e.id}" checked><span></span></span><span class="st"></span></label></div>`).join("");
+const exOn = id => document.querySelector(`#exInputs [data-exon="${id}"]`);
+function paintExRow(id) { const on = exOn(id).checked, row = document.querySelector(`[data-exrow="${id}"]`); row.classList.toggle("off", !on); row.querySelector(".st").textContent = on ? "Se ofrece" : "NO se ofrece"; }
 function paintExtras() {
   EXTRAS_ADMIN.forEach(e => {
     const v = cfg.extras && cfg.extras[e.id];
     document.querySelector(`#exInputs [data-ex="${e.id}"]`).value = (v === undefined || v === null) ? e.precio : v;
+    exOn(e.id).checked = !(cfg.extrasOff || []).includes(e.id); paintExRow(e.id);
   });
 }
-$("#exSave").onclick = async () => {
-  const ex = {};
-  for (const e of EXTRAS_ADMIN) {
-    const raw = document.querySelector(`#exInputs [data-ex="${e.id}"]`).value.trim();
-    const n = raw === "" ? 0 : Math.round(Number(raw));
-    if (isNaN(n) || n < 0) return say("Poné números válidos en los extras.", false);
-    ex[e.id] = n;
-  }
-  const btn = $("#exSave"); btn.disabled = true;
-  try {
-    await putCfg({ ...cfg, extras: ex }, "Extras: precios");
-    paintExtras();
-    say("Extras guardados ➕ En 1–2 minutos lo ven los clientes.");
-  } catch (err) { say(err.message, false); }
-  btn.disabled = !cfgOk;
-};
-
 const rowHTML = p => `
     <div class="card row" data-id="${esc(p.id)}">
       <div class="top"><b>${esc(p.nombre)}</b><div class="mv"><button class="g" data-mv="up" aria-label="Subir" ${isFirst(p) ? "disabled" : ""}>▲</button><button class="g" data-mv="down" aria-label="Bajar" ${isLast(p) ? "disabled" : ""}>▼</button></div></div>
@@ -433,13 +336,14 @@ const rowHTML = p => `
         <div class="pct"></div>
       </div>
     </div>`;
-const EMPTY = '<p class="s">No hay productos para mostrar.</p>';
+function renderList(sel, items) {
+  const cats = [...new Set(items.filter(vis).map(p => p.cat))].sort((x, y) => (x === "promos" ? 0 : 1) - (y === "promos" ? 0 : 1)); // las promos SIEMPRE primero
+  $(sel).innerHTML = cats.length ? cats.map(c =>
+    `<h2>${esc(LABEL[c] || c)}</h2>` + items.filter(p => p.cat === c && vis(p)).map(rowHTML).join("")).join("") : '<p class="s">No hay productos para mostrar.</p>';
+}
 function render() {
-  const bur = data.filter(p => p.cat !== "bebidas" && vis(p)), dr = data.filter(p => p.cat === "bebidas" && vis(p));
-  const cats = [...new Set(bur.map(p => p.cat))].sort((x, y) => (x === "promos" ? 0 : 1) - (y === "promos" ? 0 : 1)); // las promos SIEMPRE primero
-  $("#listBg").innerHTML = cats.length ? cats.map(c => `<h2>${esc(LABEL[c] || c)}</h2>` + bur.filter(p => p.cat === c).map(rowHTML).join("")).join("") : EMPTY;
-  $("#listDr").innerHTML = dr.length ? dr.map(rowHTML).join("") : EMPTY;
-  $("#nBg").textContent = bur.length; $("#nDr").textContent = dr.length;
+  renderList("#listM", data.filter(p => p.cat !== "bebidas")); // promos + hamburguesas (y cualquier categoría nueva)
+  renderList("#listR", data.filter(p => p.cat === "bebidas")); // bebidas a la derecha
   $("#hidN").textContent = data.filter(p => p.oculto).length;
   data.forEach(p => paint(p));
   refreshBar();
@@ -456,18 +360,23 @@ function paint(p) {
   row.classList.toggle("dirty", isDirty(p));
 }
 
+/* ── extras y envío: se leen de los inputs y se comparan con config.json (se publican con el mismo OK) ── */
+const numOf = raw => { raw = String(raw).trim(); return raw === "" ? 0 : Math.round(Number(raw)); };
+const exInput = id => document.querySelector(`#exInputs [data-ex="${id}"]`);
+const exCurrent = e => { const v = cfg.extras && cfg.extras[e.id]; return (v === undefined || v === null) ? e.precio : v; };
+const envDirty = () => cfgOk && (numOf($("#envMin").value) !== (cfg.envioMin || 0) || numOf($("#envMax").value) !== (cfg.envioMax || 0));
+const exDirty = () => cfgOk && EXTRAS_ADMIN.some(e => numOf(exInput(e.id).value) !== exCurrent(e) || exOn(e.id).checked === (cfg.extrasOff || []).includes(e.id));
 function refreshBar() {
-  const n = dirtyList().length;
+  $("#envCard").classList.toggle("dirty", envDirty());
+  $("#exCard").classList.toggle("dirty", exDirty());
+  const n = dirtyList().length + (envDirty() ? 1 : 0) + (exDirty() ? 1 : 0);
   $("#bar").classList.toggle("on", n > 0);
-  document.body.classList.toggle("has-bar", n > 0);
-  const dl = dirtyList();
-  document.querySelector('.tabs [data-tab="bg"]').classList.toggle("dot", dl.some(p => p.cat !== "bebidas"));
-  document.querySelector('.tabs [data-tab="dr"]').classList.toggle("dot", dl.some(p => p.cat === "bebidas"));
   $("#cnt").textContent = n + (n === 1 ? " cambio sin publicar" : " cambios sin publicar");
 }
 
-$("#cols").addEventListener("input", onEdit);
-$("#cols").addEventListener("change", onEdit);
+["#listM", "#listR"].forEach(sel => { $(sel).addEventListener("input", onEdit); $(sel).addEventListener("change", onEdit); });
+$(".colL").addEventListener("input", refreshBar);
+$("#exInputs").addEventListener("change", e => { if (e.target.dataset.exon) paintExRow(e.target.dataset.exon); refreshBar(); });
 function onEdit(e) {
   const f = e.target.dataset.f; if (!f) return;
   const p = data.find(x => x.id == e.target.closest(".row").dataset.id);
@@ -482,9 +391,9 @@ function onEdit(e) {
 }
 
 $("#undo").onclick = () => {
-  const n = dirtyList().length;
+  const n = dirtyList().length + (envDirty() ? 1 : 0) + (exDirty() ? 1 : 0);
   if (!confirm(`¿Descartar ${n === 1 ? "el cambio" : "los " + n + " cambios"} sin publicar?`)) return;
-  data = JSON.parse(orig); render();
+  data = JSON.parse(orig); paintEnv(); paintExtras(); render();
 };
 
 /* Avisa (sin bloquear) si un precio cambió de golpe o se ve raro: típico error de un cero de más o de menos */
@@ -524,11 +433,30 @@ $("#save").onclick = async () => {
   if (bad) return say(`"${bad.nombre}": el precio "Antes" tiene que ser MAYOR al de hoy (o dejalo vacío).`, false);
   const sin = data.find(p => !(p.precio > 0));
   if (sin) return say(`"${sin.nombre}" no tiene precio. Poné un número mayor a 0.`, false);
+  // extras y envío (config.json)
+  let nextCfg = null;
+  if (envDirty() || exDirty()) {
+    const a = numOf($("#envMin").value), b = numOf($("#envMax").value), ex = {};
+    if (isNaN(a) || isNaN(b) || a < 0 || b < 0) return say("Poné números válidos en el envío.", false);
+    if (a && b && b < a) return say('En el envío, el "Hasta" tiene que ser mayor o igual al "Desde".', false);
+    for (const e of EXTRAS_ADMIN) {
+      const n = numOf(exInput(e.id).value);
+      if (isNaN(n) || n < 0) return say("Poné números válidos en los extras.", false);
+      ex[e.id] = n;
+    }
+    nextCfg = { ...cfg, extras: ex }; delete nextCfg.envioMin; delete nextCfg.envioMax; delete nextCfg.extrasOff;
+    const off = EXTRAS_ADMIN.filter(e => !exOn(e.id).checked).map(e => e.id);
+    if (off.length) nextCfg.extrasOff = off;
+    if (a) nextCfg.envioMin = a;
+    if (b) nextCfg.envioMax = b;
+  }
   const dudas = preciosDudosos();
   if (dudas.length && !confirm("Revisá estos precios antes de publicar:\n\n" + dudas.join("\n") + "\n\n¿Publicar igual?")) return;
   data.sort((x, y) => (x.cat === "promos" ? 0 : 1) - (y.cat === "promos" ? 0 : 1)); // promos siempre primero (orden estable)
   const btn = $("#save"); btn.disabled = true; btn.textContent = "Publicando…";
   try {
+    if (nextCfg) { await putCfg(nextCfg, "Extras y envío: precios"); paintEnv(); paintExtras(); refreshBar(); }
+    if (!dirtyList().length) { say("Publicado ✔ En 1–2 minutos lo ve todo el mundo."); btn.disabled = false; btn.textContent = "OK · Publicar"; return; }
     const names = dirtyList().map(p => p.nombre);
     const msg = "Menú: " + (names.slice(0, 3).join(", ") || "orden") + (names.length > 3 ? ` (+${names.length - 3})` : "");
     const r = await api("menu.json", { method: "PUT", body: JSON.stringify({ message: msg, content: b64enc(serialize(data)), sha }) });
@@ -541,7 +469,7 @@ $("#save").onclick = async () => {
       say("Publicado ✔ En 1–2 minutos lo ve todo el mundo.");
     }
   } catch (e) { say(e.message, false); }
-  btn.disabled = false; btn.textContent = "Publicar";
+  btn.disabled = false; btn.textContent = "OK · Publicar";
 };
 
 $("#go").onclick = () => {
@@ -552,12 +480,12 @@ $("#go").onclick = () => {
 };
 ["#repo", "#tok"].forEach(s => $(s).addEventListener("keydown", e => { if (e.key === "Enter") $("#go").click(); }));
 $("#out").onclick = () => {
-  if (dirtyList().length && !confirm("Tenés cambios sin publicar y se van a perder. ¿Cerrar sesión igual?")) return;
+  if ((dirtyList().length || envDirty() || exDirty()) && !confirm("Tenés cambios sin publicar y se van a perder. ¿Cerrar sesión igual?")) return;
   LSset("rost_tok", ""); token = ""; data = []; setOrig([]);
-  showPanel(false); $("#bar").classList.remove("on"); $("#login").classList.remove("hide"); $("#repo").value = repo;
+  $("#panel").classList.add("hide"); $("#bar").classList.remove("on"); cfgOk = false; $("#login").classList.remove("hide"); $("#repo").value = repo;
 };
 
-window.addEventListener("beforeunload", e => { if (data.some(isDirty)) { e.preventDefault(); e.returnValue = ""; } });
+window.addEventListener("beforeunload", e => { if (data.some(isDirty) || envDirty() || exDirty()) { e.preventDefault(); e.returnValue = ""; } });
 
 (token && repo) ? load() : (($("#repo").value = repo), $("#login").classList.remove("hide"));
 </script>

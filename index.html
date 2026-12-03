@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>ROST Hamburguesas | Pedí online</title>
+<title>ANFO Hamburguesas | Pedí online</title>
 <!-- ═══════════════════════════════════════════════════════════
      ÍCONO DE LA PÁGINA (FAVICON): la hamburguesa de neón que aparece
      en la pestaña del navegador, en los favoritos y en Google.
@@ -19,8 +19,8 @@
 <link rel="manifest" href="iconos/site.webmanifest">
 
 <!-- Texto que Google muestra debajo del nombre en los resultados -->
-<meta name="description" content="ROST Hamburguesas: hamburguesas smash con pan de papa, cheddar y bacon. Mirá la carta y pedí online por WhatsApp.">
-<meta property="og:title" content="ROST Hamburguesas | Pedí online">
+<meta name="description" content="ANFO Hamburguesas: hamburguesas smash con pan de papa, cheddar y bacon. Mirá la carta y pedí online por WhatsApp.">
+<meta property="og:title" content="ANFO Hamburguesas | Pedí online">
 <meta property="og:description" content="Mirá la carta y pedí online por WhatsApp.">
 <meta property="og:image" content="iconos/icon-512.png">
 
@@ -30,7 +30,7 @@
 
 <!--
  ╔══════════════════════════════════════════════════════════════════╗
- ║                 ROST HAMBURGUESAS · GUÍA RÁPIDA                    ║
+ ║                 ANFO HAMBURGUESAS · GUÍA RÁPIDA                    ║
  ╚══════════════════════════════════════════════════════════════════╝
 
  ESTRUCTURA DE LA CARPETA (todo junto, tal cual):
@@ -77,7 +77,7 @@
   --line: #242424;        /* bordes sutiles */
   --tx: #ffffff;          /* texto principal */
   --mut: #a0a0a0;         /* texto secundario */
-  --or: #ffa726;          /* naranja ROST (botones, precios, neón) */
+  --or: #ffa726;          /* naranja ANFO (botones, precios, neón) */
   --or-glow: #ff6d00;     /* halo de neón naranja intenso */
   --or-core: #fff3e0;     /* núcleo blanco-cálido del tubo de neón */
   --or-soft: rgba(255, 167, 38, 0.15);
@@ -162,7 +162,7 @@ button {
   color: var(--or);
 }
 
-/* ───────── PORTADA & LOGO GIGANTE ROST CON NEÓN REAL ───────── */
+/* ───────── PORTADA & LOGO GIGANTE ANFO CON NEÓN REAL ───────── */
 .hero {
   position: relative;
   text-align: center;
@@ -189,8 +189,8 @@ button {
   100% { opacity: 1; transform: translateX(-50%) scale(1.07); }
 }
 
-/* Botón contenedor del Logo ROST mucho más grande e imponente */
-.rost-logo-btn {
+/* Botón contenedor del Logo ANFO mucho más grande e imponente */
+.anfo-logo-btn {
   position: relative;
   display: block;
   background: none;
@@ -200,14 +200,14 @@ button {
   width: min(480px, 92%);
   transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.rost-logo-btn:hover {
+.anfo-logo-btn:hover {
   transform: scale(1.02);
 }
-.rost-logo-btn:active {
+.anfo-logo-btn:active {
   transform: scale(0.96);
 }
 
-.rost-logo-stage {
+.anfo-logo-stage {
   position: relative;
   width: 100%;
   aspect-ratio: 890 / 280;
@@ -216,9 +216,9 @@ button {
   justify-content: center;
 }
 
-/* Imagen base del logo ROST (letras R, S, T). Es el PNG TRANSPARENTE: por eso no queda
+/* Imagen base del logo ANFO (letras A, N, F). Es el PNG TRANSPARENTE: por eso no queda
    ningún borde ni recuadro negro alrededor. Si lo cambiás, usá un PNG con fondo transparente. */
-.rost-real-logo-img {
+.anfo-real-logo-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -232,7 +232,7 @@ button {
   transparente en todo lo demás). Así el brillo se difumina libre, sin cortes cuadrados.
   ⚠ NO usar clip-path acá: corta el resplandor y aparece un recuadro naranja.
 */
-.rost-burger-neon-img {
+.anfo-burger-neon-img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -248,7 +248,7 @@ button {
 /* ✎ INTENSIDAD DEL NEÓN (ya bajada a la mitad) ─ halo exterior: cada drop-shadow es una "capa" de resplandor.
    Para MÁS brillo subí los números (px y brightness); para menos, bajalos.
    Usa logo-rost-neon-grueso.png = la hamburguesa con el tubo más GRUESO (misma forma y posición). */
-.rost-burger-neon-img.glow-outer {
+.anfo-burger-neon-img.glow-outer {
   filter: brightness(1.1) saturate(1.6)
           drop-shadow(0 0 2px rgba(255, 217, 160, 0.5))
           drop-shadow(0 0 5px rgba(255, 167, 38, 0.5))
@@ -261,7 +261,7 @@ button {
 /* Tubo incandescente central sobre la misma hamburguesa del logo */
 /* Núcleo del tubo: casi blanco, es lo que "enciende" el filamento */
 /* Núcleo del tubo: casi blanco (logo-rost-neon-nucleo.png), es lo que "enciende" el neón */
-.rost-burger-neon-img.glow-core {
+.anfo-burger-neon-img.glow-core {
   filter: brightness(1.05)
           drop-shadow(0 0 2px rgba(255, 255, 255, 0.5))
           drop-shadow(0 0 4px rgba(255, 226, 168, 0.5));
@@ -272,7 +272,7 @@ button {
 /* Filamento SVG calcado milimétricamente sobre las 3 piezas de logo-rost.png (900x285) */
 /* RESPLANDOR GRANDE detrás de la hamburguesa (ilumina las letras vecinas como un cartel real).
    Se apaga y prende junto con el neón. */
-.rost-logo-stage::before {
+.anfo-logo-stage::before {
   content: "";
   position: absolute;
   left: 39.4%;
@@ -289,7 +289,7 @@ button {
 /* Efecto extra al hacer clic en el logo */
 /* Al tocar el logo: el neón se enciende a TODA potencia un momento */
 /* Al tocar el logo: el neón se enciende más fuerte un momento */
-.rost-logo-btn.super-glow .rost-burger-neon-img.glow-outer {
+.anfo-logo-btn.super-glow .anfo-burger-neon-img.glow-outer {
   filter: brightness(1.3) saturate(2)
           drop-shadow(0 0 4px rgba(255, 241, 196, 0.7))
           drop-shadow(0 0 11px rgba(255, 179, 71, 0.6))
@@ -324,8 +324,8 @@ button {
 }
 
 /* Para ahorrar batería y evitar trabas: cuando el logo sale de pantalla se pausa el neón (lo maneja el script al final) */
-.hero.offscreen .rost-burger-neon-img,
-.hero.offscreen .rost-logo-stage::before,
+.hero.offscreen .anfo-burger-neon-img,
+.hero.offscreen .anfo-logo-stage::before,
 .hero.offscreen::before { animation-play-state: paused; }
 
 .hero p {
@@ -1547,14 +1547,14 @@ window.resolveRealPhoto = function(img) {
   var SPLASH_MS = 3900;                          // ✎ cuánto dura en pantalla antes de salir solo
   var el = document.getElementById("splash"); if (!el) return;
   var root = document.documentElement, done = false, seen = false;
-  try { seen = sessionStorage.getItem("rostSplash") === "1"; } catch (e) {}
+  try { seen = sessionStorage.getItem("anfoSplash") === "1"; } catch (e) {}
   if (/[?&]splash\b/.test(location.search)) seen = false;
   if (seen) { el.remove(); return; }
   root.classList.add("sp-lock");
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function cerrar() {
     if (done) return; done = true;
-    try { sessionStorage.setItem("rostSplash", "1"); } catch (e) {}
+    try { sessionStorage.setItem("anfoSplash", "1"); } catch (e) {}
     el.classList.add("out"); root.classList.remove("sp-lock");
     setTimeout(function () { el.remove(); }, 800);
   }
@@ -1588,28 +1588,28 @@ window.resolveRealPhoto = function(img) {
 
 <header class="hero wrap">
   <!--
-    LOGO GIGANTE DE ROST CON LA HAMBURGUESA EN NEÓN (3 capas apiladas, todas del mismo tamaño):
+    LOGO GIGANTE DE ANFO CON LA HAMBURGUESA EN NEÓN (3 capas apiladas, todas del mismo tamaño):
       1. el logo completo (PNG transparente)
       2. la hamburguesa con tubo GRUESO naranja + halo (logo-rost-neon-grueso.png)   ┐ titilan
       3. el núcleo blanco-cálido del tubo (logo-rost-neon-nucleo.png)                ┘ juntas
     ⚠ NO TOCAR las 3 capas: son PNG del mismo tamaño y calzan exacto una sobre otra.
     Para cambiar el logo hay que reemplazar los 3 PNG de neón + el completo. Pedime y los genero.
   -->
-  <button class="rost-logo-btn" id="logoNeonBtn" aria-label="ROST Hamburguesas">
-    <div class="rost-logo-stage">
+  <button class="anfo-logo-btn" id="logoNeonBtn" aria-label="ANFO Hamburguesas">
+    <div class="anfo-logo-stage">
       <!-- 1. Logo completo original -->
       <img
-        class="rost-real-logo-img"
+        class="anfo-real-logo-img"
         src="logo-rost-removebg-preview.png"
         data-logo="1"
         onerror="resolveLogoPhoto(this)"
-        alt="ROST Hamburguesas"
+        alt="ANFO Hamburguesas"
         width="890"
         height="280"
       >
       <!-- 2. Misma imagen original recortada en la hamburguesa con halo de neón profundo -->
       <img
-        class="rost-burger-neon-img glow-outer"
+        class="anfo-burger-neon-img glow-outer"
         src="logo-rost-neon-grueso.png"
         onerror="this.onerror=null;this.src='fotos/logo-rost-neon-grueso.png'"
         alt=""
@@ -1619,7 +1619,7 @@ window.resolveRealPhoto = function(img) {
       >
       <!-- 3. Misma imagen original recortada en la hamburguesa con núcleo incandescente -->
       <img
-        class="rost-burger-neon-img glow-core"
+        class="anfo-burger-neon-img glow-core"
         src="logo-rost-neon-nucleo.png"
         onerror="this.onerror=null;this.src='fotos/logo-rost-neon-nucleo.png'"
         alt=""
@@ -1650,9 +1650,9 @@ window.resolveRealPhoto = function(img) {
     src="logo-rost-removebg-preview.png"
     data-logo="1"
     onerror="resolveLogoPhoto(this)"
-    alt="ROST Hamburguesas"
+    alt="ANFO Hamburguesas"
   >
-  <div>ROST Hamburguesas · Todas las hamburguesas incluyen porción de papas fritas</div>
+  <div>ANFO Hamburguesas · Todas las hamburguesas incluyen porción de papas fritas</div>
   <div class="credit">Página diseñada por @tomasanfo</div>
 </footer>
 
@@ -1686,7 +1686,7 @@ window.resolveRealPhoto = function(img) {
   <div class="panel">
     <div class="grab"></div>
     <button class="x" id="cl" aria-label="Cerrar">×</button>
-    <h4 id="sheetTitle">Tu pedido en ROST</h4>
+    <h4 id="sheetTitle">Tu pedido en ANFO</h4>
     <div id="items"></div>
 
     <!-- Selector ¿Retirar o Envío a domicilio? -->
@@ -1831,7 +1831,7 @@ const PRODUCTOS_BASE = [
     desc:"Carne x1, cheddar x1, bacon y aderezos (mayonesa y ketchup). Incluye porción de papas fritas." },
   { id:2, cat:"clasicas", nombre:"Clásica Doble", precio:12000, foto:"fotos/clasica-doble.jpg", disponible:true,
     desc:"Carne x2, cheddar x2, bacon y aderezos (mayonesa y ketchup). Incluye porción de papas fritas." },
-  { id:3, cat:"clasicas", nombre:"Doble Rost", precio:13000, foto:"fotos/doble-rost-bbq.jpg", etiqueta:"La de la casa", disponible:true,
+  { id:3, cat:"clasicas", nombre:"Doble ANFO", precio:13000, foto:"fotos/doble-rost-bbq.jpg", etiqueta:"La de la casa", disponible:true,
     desc:"Carne x2, cheddar x4, bacon, pepinillos y barbacoa. Incluye porción de papas fritas." },
   { id:4, cat:"clasicas", nombre:"Clásica Triple", precio:14000, foto:"fotos/clasica-triple-bbq.jpg", disponible:true,
     desc:"Carne x3, cheddar x3, bacon, verdeo y barbacoa. Incluye porción de papas fritas." },
@@ -1842,7 +1842,7 @@ const PRODUCTOS_BASE = [
     desc:"Pan de papa parmesano, carne x2, cheddar x4, cebolla caramelizada al malbec y mayonesa ahumada. Incluye porción de papas fritas." },
   { id:8, cat:"premium", nombre:"Palta Triple", precio:15000, foto:"fotos/triple-palta.jpg", disponible:true,
     desc:"Pan de papa de parmesano, carne x3, queso danbo x3, tomate y mayonesa de palta. Incluye porción de papas fritas." },
-  { id:7, cat:"premium", nombre:"Premium Rost", precio:17000, foto:"fotos/premium-rost-cuadruple.jpg", etiqueta:"La más cargada", disponible:true,
+  { id:7, cat:"premium", nombre:"Premium ANFO", precio:17000, foto:"fotos/premium-rost-cuadruple.jpg", etiqueta:"La más cargada", disponible:true,
     desc:"Pan de papa parmesano, carne x4, cheddar x8, cebolla caramelizada al malbec, bacon, pepinillos y barbacoa. Incluye porción de papas fritas." },
   /* ── BEBIDAS ── */
   { id:21, cat:"bebidas", nombre:"Mirinda 500 ml", precio:2500, disponible:true },
@@ -1966,7 +1966,7 @@ function playSoftTick(freq = 260) {
   osc.stop(now + 0.08);
 }
 
-/* Sonido chispeante de cartel de neón al tocar el logo ROST */
+/* Sonido chispeante de cartel de neón al tocar el logo ANFO */
 function playNeonSparkSound() {
   const ctx = getAudio();
   if (!ctx) return;
@@ -2217,7 +2217,7 @@ function spawnBiteCrumbs(x, y, comicWord) {
   }
 }
 
-/* Interacción con el Logo Neón de ROST */
+/* Interacción con el Logo Neón de ANFO */
 /* ── LOGO INTERACTIVO: al tocarlo se enciende más fuerte, chispea y suena ── */
 $("#logoNeonBtn").onclick = e => {
   const btn = e.currentTarget;
@@ -2355,8 +2355,9 @@ const EXTRAS_DEF = [
 const EXTRA_MAX = 5;            // máximo de cada extra por hamburguesa
 const EXTRA_NOTE_MS = 6000;     // cuánto dura el cartelito arriba a la derecha
 let EXTRAS = EXTRAS_DEF.slice();
-function leerExtras(cx) {
-  return EXTRAS_DEF.map(d => {
+function leerExtras(cx, off) {
+  off = Array.isArray(off) ? off : [];   // extrasOff (config.json): extras apagados desde el panel
+  return EXTRAS_DEF.filter(d => !off.includes(d.id)).map(d => {
     const v = cx && cx[d.id];
     const precio = (v === undefined || v === null || v === "") ? d.precio : Math.max(0, Math.round(Number(v)) || 0);
     return { ...d, precio };
@@ -2617,7 +2618,7 @@ $("#send").onclick = () => {
 
   // Armar el mensaje de WhatsApp con Retiro o Envío + Dirección
   const ord = nuevoPedido();
-  let headerLines = `Hola ROST! 🍔 Quiero hacer este pedido:\n🧾 *Pedido N°:* ${ord.num}\n🕒 *Hora:* ${ord.hora} hs · ${ord.fecha}\n`;
+  let headerLines = `Hola ANFO! 🍔 Quiero hacer este pedido:\n🧾 *Pedido N°:* ${ord.num}\n🕒 *Hora:* ${ord.hora} hs · ${ord.fecha}\n`;
   if (clientVal) headerLines += `👤 *Cliente:* ${clientVal}\n`;
   if (deliveryMode === "envio") {
     headerLines += `🛵 *Modalidad:* Envío a domicilio\n📍 *Dirección:* ${addressVal}\n`;
@@ -2853,7 +2854,7 @@ function aplicarEstado(c) {
   CERRADO = !!(c && c.cerrado);
   document.body.classList.toggle("cerrado", CERRADO);
   ENVIO = { min: Math.max(0, Number(c && c.envioMin) || 0), max: Math.max(0, Number(c && c.envioMax) || 0) };
-  EXTRAS = leerExtras(c && c.extras);
+  EXTRAS = leerExtras(c && c.extras, c && c.extrasOff);
   pintarEnvio();
 }
 // N° de pedido: siempre empieza con 0 y sale de la fecha/hora de Argentina (día + mes + hhmmss), ej: 02211-214305.
